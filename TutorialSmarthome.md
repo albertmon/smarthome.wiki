@@ -23,20 +23,20 @@ There is more than one public-key algorithm available. The most common are RSA a
 
 Start PuTTYgen. The following window appears:
 
-![](../images/puttykg1.PNG)
+![](images/puttykg1.PNG)
 
 Generate a key pair by pressing the button Generate.
 
 The window will show as:
 
-![](../images/puttykg2.PNG)
+![](images/puttykg2.PNG)
 
 Do not forget to move the mouse over the blank area!
 
 
 After some time the window will look like this:
 
-![](../images/puttykg3.PNG)
+![](images/puttykg3.PNG)
 
 Enter the key passphrase fields. DO NOT FORGET THE KEY PASSPHRASE. Write it down or save in your favorite password vault 
 
@@ -53,24 +53,24 @@ OpenSSH must be installed on the server
 
 Open PuTTY. You see the Session tab:
 
-![](../images/puttycfg1.PNG)
+![](images/puttycfg1.PNG)
 
 Load a saved session. (So you know the connection worked)
 
 Click Connection>SSH and select Auth
 
     
-![](../images/puttycfg2.PNG)
+![](images/puttycfg2.PNG)
 
 
 Click button Browse to add the private key file for authentication
 
-    ![](../images/puttycfg3.PNG)
+    ![](images/puttycfg3.PNG)
 
 Browse to the directory with your privatekey file, select the correct file and click Open
 
 
-    ![](../images/puttycfg4.PNG)
+    ![](images/puttycfg4.PNG)
 
 The private key file is configured.
 
@@ -79,7 +79,7 @@ Do NOT click the Open button in the Configuration window.
 First go back to the Sessions Tab by clicking Sessions. Then you can save the configuration:
 
 
-    ![](../images/puttycfg5.PNG)
+    ![](images/puttycfg5.PNG)
 
 ### Step 4. Start and Configure Pageant (PuTTY authentication agent).
 
@@ -108,7 +108,7 @@ Add to the target in the Shortcut tab the path(s) of the private key file(s)
 
 Full example: <tt>"C:\Program Files\PuTTY\pageant.exe" "C:\ssh\privatekey.ppk</tt>" 
 
-    ![](../images/pageant-short.PNG)
+    ![](images/pageant-short.PNG)
 
 On windows startup, <tt>pageant.exe</tt> will be started, the private key file will be added and you will be asked to enter the passphrase.
 
