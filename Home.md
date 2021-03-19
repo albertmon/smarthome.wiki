@@ -10,3 +10,4 @@
 * [Rhasspy](InstallRhasspy) - Learn how to install Rhasspy, the Voice Assistant that is under **your** control
 ## Tutorials
 * [Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home
+* [Public Key Authentication - Using-PuTTY and Pageant](Public-Key-Authentication---Using-PuTTY-and-Pageant)
