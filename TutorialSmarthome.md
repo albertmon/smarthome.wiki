@@ -23,8 +23,10 @@ There is more than one public-key algorithm available. The most common are RSA a
 ### Step 1: Create a private/public key-pair.
 
 Start PuTTYgen. The following window appears:
-
+![images/puttykg1.png](pog 1)
+![/images/puttykg1.png](po2 /..)
 [[Image:images/puttykg1.png|none]]
+[[Image:/images/puttykg1.png|none]]
 
 Generate a key pair by pressing the button Generate.
 
