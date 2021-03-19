@@ -3,7 +3,7 @@
 ***
 
 
-## Installing...
+## Installing
 * [Raspberry Pi](InstallRaspberryPi) - Learn how to prepare a Raspberry Pi for Home Automation
 * [Kodi](InstallKodi) - Learn how to install the Kodi Media player
 * [Domoticz](InstallDomoticz) - Learn how to install Domoticz, to operate your lights and other stuff in your home
