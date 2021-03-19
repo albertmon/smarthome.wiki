@@ -11,13 +11,17 @@ You generate a **key pair**, consisting of
 
 When the server asks you to prove who you are, a signature must be generated using your private key. The server can verify that signature (since it has your public key) and allow you to log in. Now if the server is hacked or spoofed, the attacker does not gain your private key or password; they only gain one signature. And signatures cannot be re-used, so they have gained nothing. 
 
-TODO
-There is a problem with this: if your private key is stored unprotected on your own computer, then anybody who gains access to it will be able to generate signatures as if they were you. So they will be able to log in to your server under your account. For this reason, your private key is usually _encrypted_ when it is stored on your local machine, using a passphrase of your choice. In order to generate a signature, PuTTY must decrypt the key, so you have to type your passphrase. 
-This can make public-key authentication less convenient than password authentication: every time you log in to the server, instead of typing a short password, you have to type a longer passphrase. One solution to this is to use an _authentication agent_, a separate program which holds decrypted private keys and generates signatures on request. PuTTY's authentication agent is called Pageant. When you begin a Windows session, you start Pageant and load your private key into it (typing your passphrase once). For the rest of your session, you can start PuTTY any number of times and Pageant will automatically generate signatures without you having to do anything. When you close your Windows session, Pageant shuts down, without ever having stored your decrypted private key on disk. Many people feel this is a good compromise between security and convenience.
-There is more than one public-key algorithm available. The most common are RSA and ECDSA, but others exist, notably DSA (otherwise known as DSS), the USA's federal Digital Signature Standard.
+If your private key is stored unprotected on your own computer, then anybody who gains access to it will be able to generate signatures as if they were you. For this reason, your private key is usually _encrypted_ when it is stored on your local machine, using a passphrase. In order to generate a signature, the must be decrypted using the passphrase. 
+This can make public-key authentication less convenient than password authentication: every time you log in to the server, instead of typing a short password, you have to type a longer passphrase. One solution to this is to use an _authentication agent_, a separate program which holds decrypted private keys and generates signatures on request.
 
 # Public key authentication - How To  
 ## Using putty/pageant
+
+Using PuTTY the problems described above are solved conveniently.
+The encryption and sending of the signature can be configured and the use of the passphrase automated.
+PuTTy has an authentication agent called `Pageant`. When you start your Windows session, you start Pageant and load your private key into it (typing your passphrase once). For the rest of your session, you can start PuTTY any number of times and Pageant will automatically generate signatures. When you close your Windows session, Pageant shuts down, without ever having stored your decrypted private key on disk. Many people feel this is a good compromise between security and convenience.
+
+I will show you the steps to take to configure and install Public Key Authentication for PuTTY (and Pageant)
 
 ### Step 1: Create a private/public key-pair.
 
@@ -65,12 +69,12 @@ Click Connection>SSH and select Auth
 
 Click button Browse to add the private key file for authentication
 
-    ![](images/puttycfg3.PNG)
+![](images/puttycfg3.PNG)
 
 Browse to the directory with your privatekey file, select the correct file and click Open
 
 
-    ![](images/puttycfg4.PNG)
+![](images/puttycfg4.PNG)
 
 The private key file is configured.
 
@@ -79,7 +83,7 @@ Do NOT click the Open button in the Configuration window.
 First go back to the Sessions Tab by clicking Sessions. Then you can save the configuration:
 
 
-    ![](images/puttycfg5.PNG)
+![](images/puttycfg5.PNG)
 
 ### Step 4. Start and Configure Pageant (PuTTY authentication agent).
 
@@ -108,7 +112,7 @@ Add to the target in the Shortcut tab the path(s) of the private key file(s)
 
 Full example: <tt>"C:\Program Files\PuTTY\pageant.exe" "C:\ssh\privatekey.ppk</tt>" 
 
-    ![](images/pageant-short.PNG)
+![](images/pageant-short.PNG)
 
 On windows startup, <tt>pageant.exe</tt> will be started, the private key file will be added and you will be asked to enter the passphrase.
 
