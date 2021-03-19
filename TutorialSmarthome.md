@@ -1,3 +1,4 @@
+![images/puttykg1.png](images/puttykg1.png)image::images/puttykg1.png[images/puttykg1.png]
 # Public key authentication - an introduction 
 
 Public key authentication is away of identifying yourself to a login server.
