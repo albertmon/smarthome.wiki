@@ -1,6 +1,6 @@
 # Public key authentication - an introduction 
 
-Public key authentication is away of identifying yourself to a login server.
+Public key authentication is a means of identifying yourself to a login server.
 It is more secure and more flexible, but more difficult to set up then using password authentication. 
 
 Public key authentication solves the problem of sending a password to the login server.
