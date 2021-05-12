@@ -1,0 +1,63 @@
+# Introduction
+I wanted to have a "Smart" Home, but it had to be _**my**_ smart home, without any service provider like Google, Apple or Amazon.
+So the first and most important requirement was:  
+**The system must be offline/stand-alone without any need for external services.**  
+For home automation I chose Domoticz (Open Source, reliable community)  
+For voice assistent I chose Rhasspy (Open Source, reliable community)  
+
+# Rhasspy
+The installation of Rhasspy is described [here](https://rhasspy.readthedocs.io/en/latest/)  
+I will assume that Rhasspy is fully operational, Python3 and Git are installed.  
+Execute the following steps (it is possible that copying/editing must be done using `sudo`):
+1. Clone the smarthome repository in a directory of your choice, it will create a directory smarthome:  
+  `git clone https://github.com/albertmon/smarthome.git`
+2. Go to the rhasspy directory:  
+  `cd smarthome/rhasspy`
+3. Edit the file handler/intentconfig.py
+  check the urls for each subsystem (Rhasspy, Domo, Kodi) for the correct address and port
+4. Set a shell variable to point to the correct profile directory. Default on the pi is: /home/pi/.config/rhasspy/profiles/en for english, nl for dutch etc.:  
+  `RHASSPY_PROFILE_DIR=/home/pi/.config/rhasspy/profiles/nl`
+5. Copy the file sentences.ini to the profile directory:  
+   `cp sentences.ini $RHASSPY_PROFILE_DIR`
+6. Copy the handler directory to the profile directory:  
+  `cp -r handler $RHASSPY_PROFILE_DIR`
+7. In your browser goto the Rhassy settings page and configure the intenthandler to local command  
+  Intent Handling: `Local Command`  
+  Program: `/profiles/nl/handler/intenthandler.py`  
+
+Now you can use the default sentences.ini. But it will probable not work. You have to change your device (names) and the idx's for domoticz!
+
+# Extensions to sentences.ini
+I added some general functionality to the sentences.ini file. You can pass extra parameters to the intenthander. For some intents they are necessary (see for instance the section Domoticz  
+A general optional parameter is `speech`. This enables you to let Rhasspy answer or acknowledge whatever you want.  
+You can enhance the answer by adding parameters.  
+Example:  
+`[DomoSwitch]`  
+`  put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}`  
+After switching On the reading lamp (36), Rhasspy will say: I put on the reading lamp. All parameters (state and idx) will be replaced by the RAW value, as Rhasspy heard it, so state will not be replaced by On, but by on (small difference) and idx not by 36 but by library lamp (big difference)
+
+# Domoticz
+There are 4 intents available to manipulate domoticz. Every intent accepts parameters:  
+1. DomoScene: Set a Scene  
+   Parameter: idx = scene id  
+2. DomoDimmer: Set a dimmer to a certain level  
+ Parameter: idx = switch id  
+ Parameter: level = percentage of light required  
+ Example:  
+  set the (bedroom lamp){idx:24} level on (0..100,5){level} [percent] (:){speech:i put .idx.  on .level. percent}  
+3. DomoSwitch Switch something on or off  
+ Parameter: idx = switch id  
+ Parameter: state = On or Off  
+ Example:  
+  put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}  
+4. DomoInfo: Get info from sensor in domoticz  
+ Parameter: idx = sensor id  
+ Parameter: name = name of data item in returned json. E.g. Temp or Data  
+ Parameter (optional) result = String to replace with result (can only contain letters!)  
+
+ You can find the name by calling the api: `http://localhost:8080/json.htm?type=devices&rid=XXX`  
+ Replace XXX by the right id and look for the name of the item in the result part of the json answer  
+ Examples:  
+  what is the temperature (:){idx:19} (:){name:Temp} (:){speech:the outside temperature is RESULT degrees celsius}  
+  what is the electricity usage (:){idx:6} (:){name:Data} (:){result:MYRES} (:){speech:the electricity usage is MYRES}  
+
