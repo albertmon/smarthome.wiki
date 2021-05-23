@@ -14,7 +14,8 @@ Execute the following steps (it is possible that copying/editing must be done us
 2. Go to the rhasspy directory:  
   `cd smarthome/rhasspy`
 3. Edit the file handler/intentconfig.py
-  check the urls for each subsystem (Rhasspy, Domo, Kodi, Smart citizen (SmartCity)) for the correct address and port
+* Check the urls for each subsystem (Rhasspy, Domo, Kodi, Smart citizen (SmartCity)) for the correct address and port
+* Fixed strings are defined for speech that is returned by intents. Please add your language if it is not present. Just copy the `en` part, replace `en` by your language code (as used by rhasspy) and replace the enlish text with your translation.
 4. Set a shell variable to point to the correct profile directory. Default on the pi is: /home/pi/.config/rhasspy/profiles/en for english, nl for dutch etc.:  
   `RHASSPY_PROFILE_DIR=/home/pi/.config/rhasspy/profiles/nl`
 5. Copy the file sentences.ini to the profile directory:  
@@ -23,8 +24,8 @@ Execute the following steps (it is possible that copying/editing must be done us
   `cp -r handler $RHASSPY_PROFILE_DIR`
 7. In your browser goto the Rhassy settings page and configure the intenthandler to local command  
   Intent Handling: `Local Command`  
-  Program: `/profiles/nl/handler/intenthandler.py`  
-
+  Program: `/profiles/**en**/handler/intenthandler.py`  
+  **Do not forget to change `en` with your language code!**
 Now you can use the default sentences.ini. But it will probable not work. You have to change your device (names) and the idx's for domoticz!
 
 # Extensions to sentences.ini
@@ -36,28 +37,57 @@ Example:
 `  put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}`  
 After switching On the reading lamp (36), Rhasspy will say: I put on the reading lamp. All parameters (state and idx) will be replaced by the RAW value, as Rhasspy heard it, so state will not be replaced by On, but by on (small difference) and idx not by 36 but by library lamp (big difference)
 
+# Standard Intents
+* Dummy: Do nothing  
+  You can use this intent to let Rhasppy answer something, or ignore specific texts  
+Example:  
+`[Dummy]`  
+`what is your status (:){speech:all systems are operational within normal parameters}`  
+* Confirm: Used to give a positive answer to a question from Rhasspy  
+Example:  
+`[Confirm]`  
+`yes [i do]`  
+* Deny: Used to give a negative answer to a question from Rhasspy  
+Example:  
+`[Deny]`  
+`no [thanks]`  
+* GetTime: Return the current time in hours and minutes  
+* Timer: Set a timer in minutes and seconds and sound an alarm when expired  
+ Parameter: `seconds` Number of seconds before sounding the alarm  
+ Parameter: `minutes` Number of minutes before sounding the alarm  
+ Example:   
+  `[Timer]`  
+  `set a timer for (0..240){minutes} minutes and (0..59){seconds} seconds`  
+  `set a timer for (0..240){minutes} minutes (0:){seconds}`  
+  `set a timer for (0..240){seconds} seconds (0:){minutes}`  
+
+* DuckDuckGo: Send text to a search machine and speak the returned text. You can use your own slotnames. Just list the slotnames into `slots`.  
+ Example:  
+  `[DuckDuckGo]`  
+  `what do you know about the album ($albums){album} [ from ($artists){artist}]  (:){slots:album artist}`  
+
 # Domoticz
 There are 4 intents available to manipulate domoticz. Every intent accepts parameters:  
 1. DomoScene: Set a Scene  
-   Parameter: idx = scene id  
+   Parameter: `idx` = scene id  
 2. DomoDimmer: Set a dimmer to a certain level  
- Parameter: idx = switch id  
- Parameter: level = percentage of light required  
+ Parameter: `idx` = switch id  
+ Parameter: `level` = percentage of light required  
  Example:  
   `[DomoDimmer]`  
   `set the (bedroom lamp){idx:24} level on (0..100,5){level} [percent] (:){speech:i put .idx.  on .level. percent}  `
 3. DomoSwitch Switch something on or off  
- Parameter: idx = switch id  
- Parameter: state = On or Off  
+ Parameter: `idx` = switch id  
+ Parameter: `state` = On or Off  
  Example:  
   `[DomoSwitch]`  
   `put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}  `
 4. DomoInfo: Get info from sensor in domoticz  
- Parameter: idx = sensor id  
- Parameter: name = name of data item in returned json. E.g. Temp or Data  
- Parameter (optional) result = String to replace with result (can only contain letters!)  
- To find the idx of an item you can go to Domoticz and edit the switch or scene or sensor and it will show you the idx.  
- To find the name of a data item you can call the api: `http://localhost:8080/json.htm?type=devices&rid=XXX`  
+ Parameter: `idx` = sensor id  
+ Parameter: `name` = name of data item in returned json. E.g. Temp or Data  
+ Parameter (optional) `result` = String to replace with result (can only contain letters!)  
+ To find the `idx` of an item you can go to Domoticz and edit the switch or scene or sensor and it will show you the idx.  
+ To find the `name` of a data item you can call the api: `http://localhost:8080/json.htm?type=devices&rid=XXX`  
  If your Domoticz is not at localhost substitute localhost by the correct IP-address  
  Replace XXX by the correct idx and look for the name of the item you want to use in the result part of the json answer  
  Examples:  
@@ -65,8 +95,8 @@ There are 4 intents available to manipulate domoticz. Every intent accepts param
  `what is the temperature (:){idx:19} (:){name:Temp} (:){speech:the outside temperature is RESULT degrees celsius}`  
  `what is the electricity usage (:){idx:6} (:){name:Data} (:){result:MYRES} (:){speech:the electricity usage is MYRES}`  
 
-5. DomoGetWind: Special case, Get the windvelocity and direction  
- Parameter: idx = sensor id  
+5. DomoGetWind: Special case, Tells the wind velocity and direction  
+ Parameter: `idx` = sensor id  
 Example:  
 `[DomoGetWind]`  
 `how strong is the wind?`  
@@ -76,18 +106,16 @@ To be done
 
 # Smartcitizen
 Class IntentSmartCity implements intents for Smart citizen  
-Only one intent is implemented:
-###     SmartCityInfo - Retrieve information from a smart citizen sensor  
-  Parameters:
-* kit (required) - Kit number to retrieve from
-* idx (required) - Device id from kit
-* speech - text to speak with the result, see parameter result
-* result (optional, default RESULT) - string to replace in speech with result
-* novalue (optional, default "") - value to use when no result was received
-
+Only one intent is implemented:  
+1. SmartCityInfo - Retrieve information from a smart citizen sensor  
+ Parameter: `kit` (required) - Kit number to retrieve from  
+ Parameter: `idx` (required) - Device id from kit  
+ Parameter: `speech` - text to speak with the result, see parameter result  
+ Parameter: `result` (optional, default RESULT) - string to replace in speech with result  
+ Parameter: `novalue` (optional, default "") - value to use when no result was received  
 Example:  
 `[SmartCityInfo]`  
-`wat is de luchtdruk [in heerhugowaard] (:){kit:12345} (:){idx:99} (:){speech:de luchtdruk is RESULT kilopascal}`  
+`what is the air pressure [in amsterdam] (:){kit:12345} (:){idx:99} (:){speech:the air pressure is  RESULT kilo pascal}`  
 
 
 
