@@ -15,7 +15,7 @@ Execute the following steps (it is possible that copying/editing must be done us
   `cd smarthome/rhasspy`
 3. Edit the file handler/intentconfig.py
 * Check the urls for each subsystem (Rhasspy, Domo, Kodi, Smart citizen (SmartCity)) for the correct address and port
-* Fixed strings are defined for speech that is returned by intents. Please add your language if it is not present. Just copy the `en` part, replace `en` by your language code (as used by rhasspy) and replace the enlish text with your translation.
+* Fixed strings are defined for speech that is returned by intents. Please add your language if it is not present. Just copy the `en` part, replace `en` by your language code (as used by rhasspy) and replace the english text with your translation.
 4. Set a shell variable to point to the correct profile directory. Default on the pi is: /home/pi/.config/rhasspy/profiles/en for english, nl for dutch etc.:  
   `RHASSPY_PROFILE_DIR=/home/pi/.config/rhasspy/profiles/nl`
 5. Copy the file sentences.ini to the profile directory:  
@@ -28,46 +28,63 @@ Execute the following steps (it is possible that copying/editing must be done us
   **Do not forget to change `en` with your language code!**
 Now you can use the default sentences.ini. But it will probable not work. You have to change your device (names) and the idx's for domoticz!
 
-# Extensions to sentences.ini
-I added some general functionality to the sentences.ini file. You can pass extra parameters to the intenthander. For some intents they are necessary (see for instance the section Domoticz  
-A general optional parameter is `speech`. This enables you to let Rhasspy answer or acknowledge whatever you want.  
-You can enhance the answer by adding parameters.  
-Example:  
-`[DomoSwitch]`  
-`  put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}`  
-After switching On the reading lamp (36), Rhasspy will say: I put on the reading lamp. All parameters (state and idx) will be replaced by the RAW value, as Rhasspy heard it, so state will not be replaced by On, but by on (small difference) and idx not by 36 but by library lamp (big difference)
+# How to modify sentences.ini
+First read carefully the part about [sentences.ini in the Rhasspy Manual](https://rhasspy.readthedocs.io/en/latest/training/#sentencesini)  
+Look at the `sentences.ini` in the smarthome github ([look here](https://github.com/albertmon/smarthome/blob/main/rhasspy/sentences.ini)), edit and copy it to your Rhasspy profile dir.
+### Passing parameters   
+Much of the intent handling depends heavily on the tags mechanism. Tags are used to send parameters to the intent handler. In some contexts the term _slot_ is used for _tag_. (Technically: a _tag_ in sentences.ini is used to put a value in a _slot_ with the name of the tag)  
+Essentially there are 2 ways to pass parameters:
+1. By using the spoken value as in:  
+  `[DomoSwitch]`  
+  `put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx}`  
+  In this example the spoken text `library lamp` is replaced by `32` and put in the parameter `idx` (slot with name idx)
+2. As an extra parameter to the intenthander as in:  
+  `[Dummy]`  
+  `I love you (:){speech:I love you too}`  
 
-# Standard Intents
-* Dummy: Do nothing  
+For some intents there are required parameters (e.g. the index of a switch or scene in Domoticz)   
+### Special Parameters  
+A general optional parameter is `speech`. This enables you to let Rhasspy answer or acknowledge whatever you want.  
+You can enhance the answer by adding parameters that will be replaced by the **original** tag value in the recognized speech. You can enclose the tagname by dots ('.'). This will be replaced by the original value of the tag, that is the value as recognized, not replaced by the string after an optional colon (':').  
+  Example:  
+  `[DomoSwitch]`  
+  `put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}`  
+After switching On the reading lamp (36), Rhasspy will say: I put on the reading lamp. All parameters (state and idx) will be replaced by the original value, as Rhasspy heard it, so state will not be replaced by On, but by on (small difference) and idx not by 36 but by library lamp (big difference)
+
+## Standard Intents
+The intenthandler implements a small number of general purpose intents.  
+### The intents are:  
+1. Dummy: Do nothing  
   You can use this intent to let Rhasppy answer something, or ignore specific texts  
-Example:  
-`[Dummy]`  
-`what is your status (:){speech:all systems are operational within normal parameters}`  
-* Confirm: Used to give a positive answer to a question from Rhasspy  
-Example:  
-`[Confirm]`  
-`yes [i do]`  
-* Deny: Used to give a negative answer to a question from Rhasspy  
-Example:  
-`[Deny]`  
-`no [thanks]`  
-* GetTime: Return the current time in hours and minutes  
-* Timer: Set a timer in minutes and seconds and sound an alarm when expired  
- Parameter: `seconds` Number of seconds before sounding the alarm  
- Parameter: `minutes` Number of minutes before sounding the alarm  
- Example:   
+  Example:  
+  `[Dummy]`  
+  `what is your status (:){speech:all systems are operational within normal parameters}`  
+2. Confirm: Used to give a positive answer to a question from Rhasspy  
+  Example:  
+  `[Confirm]`  
+  `yes [i do]`  
+3. Deny: Used to give a negative answer to a question from Rhasspy  
+  Example:  
+  `[Deny]`  
+  `no [thanks]`  
+4. GetTime: Return the current time in hours and minutes  
+5. Timer: Set a timer in minutes and seconds and sound an alarm when expired  
+  Parameter: `seconds` Number of seconds before sounding the alarm  
+  Parameter: `minutes` Number of minutes before sounding the alarm  
+  Example:   
   `[Timer]`  
   `set a timer for (0..240){minutes} minutes and (0..59){seconds} seconds`  
   `set a timer for (0..240){minutes} minutes (0:){seconds}`  
   `set a timer for (0..240){seconds} seconds (0:){minutes}`  
 
-* DuckDuckGo: Send text to a search machine and speak the returned text. You can use your own slotnames. Just list the slotnames into `slots`.  
- Example:  
+6. DuckDuckGo: Send text to a search machine and speak the returned text. You can use your own slotnames. Just list the slotnames into `slots`.  
+  Example:  
   `[DuckDuckGo]`  
   `what do you know about the album ($albums){album} [ from ($artists){artist}]  (:){slots:album artist}`  
 
-# Domoticz
-There are 4 intents available to manipulate domoticz. Every intent accepts parameters:  
+## Domoticz
+Class IntentDomo implements intents for Domoticz. Every intent accepts parameters.  
+### The intents are:  
 1. DomoScene: Set a Scene  
    Parameter: `idx` = scene id  
 2. DomoDimmer: Set a dimmer to a certain level  
@@ -81,7 +98,7 @@ There are 4 intents available to manipulate domoticz. Every intent accepts param
  Parameter: `state` = On or Off  
  Example:  
   `[DomoSwitch]`  
-  `put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}  `
+  `put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx} (:){speech:I put  .state. the .idx.}  `
 4. DomoInfo: Get info from sensor in domoticz  
  Parameter: `idx` = sensor id  
  Parameter: `name` = name of data item in returned json. E.g. Temp or Data  
@@ -96,15 +113,15 @@ There are 4 intents available to manipulate domoticz. Every intent accepts param
  `what is the electricity usage (:){idx:6} (:){name:Data} (:){result:MYRES} (:){speech:the electricity usage is MYRES}`  
 
 5. DomoGetWind: Special case, Tells the wind velocity and direction  
- Parameter: `idx` = sensor id  
-Example:  
-`[DomoGetWind]`  
-`how strong is the wind?`  
+  Parameter: `idx` = sensor id  
+  Example:  
+  `[DomoGetWind]`  
+  `how strong is the wind?`  
 
-# Kodi
+## Kodi
 To be done
 
-# Smartcitizen
+## Smartcitizen
 Class IntentSmartCity implements intents for Smart citizen  
 Only one intent is implemented:  
 1. SmartCityInfo - Retrieve information from a smart citizen sensor  
