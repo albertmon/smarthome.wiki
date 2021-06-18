@@ -118,6 +118,12 @@ Class IntentDomo implements intents for Domoticz. Every intent accepts parameter
   `[DomoGetWind]`  
   `how strong is the wind?`  
 
+5. DomoSun: Find values for dawn, sunrise, sunset end dusk  
+  Parameter: `speech` = text to speak with the times retrieved  
+  Example:  
+  `[DomoSun]`  
+  `when does the sun set (:){the sunset is at SUNSET it will be dark at DUSK`  
+
 ## Kodi
 To be done
 
