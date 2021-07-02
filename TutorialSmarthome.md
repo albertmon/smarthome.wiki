@@ -32,7 +32,7 @@ Now you can use the default sentences.ini. But it will probable not work. You ha
 First read carefully the part about [sentences.ini in the Rhasspy Manual](https://rhasspy.readthedocs.io/en/latest/training/#sentencesini)  
 Look at the `sentences.ini` in the smarthome github ([look here](https://github.com/albertmon/smarthome/blob/main/rhasspy/sentences.ini)), edit and copy it to your Rhasspy profile dir.
 ### Passing parameters   
-Much of the intent handling depends heavily on the tags mechanism. Tags are used to send parameters to the intent handler. In some contexts the term _slot_ is used for _tag_. (Technically: a _tag_ in sentences.ini is used to put a value in a _slot_ with the name of the tag)  
+Much of the intent handling (as implemented) depends heavily on the tags mechanism. Tags are used to send parameters to the intent handler. In some contexts the term _slot_ is used for _tag_. (Technically: a _tag_ in sentences.ini is used to put a value in a _slot_ with the name of the tag)  
 Essentially there are 2 ways to pass parameters:
 1. By using the spoken value as in:  
   `[DomoSwitch]`  
@@ -68,7 +68,11 @@ The intenthandler implements a small number of general purpose intents.
   `[Deny]`  
   `no [thanks]`  
 4. GetTime: Return the current time in hours and minutes  
-5. Timer: Set a timer in minutes and seconds and sound an alarm when expired  
+5. GetDate: Tell me what day it is today. Answer: today is monday september 9 2001  
+  Example:   
+  `[GetDate]`  
+  `What day is today`  
+6. Timer: Set a timer in minutes and seconds and sound an alarm when expired  
   Parameter: `seconds` Number of seconds before sounding the alarm  
   Parameter: `minutes` Number of minutes before sounding the alarm  
   Example:   
@@ -77,10 +81,33 @@ The intenthandler implements a small number of general purpose intents.
   `set a timer for (0..240){minutes} minutes (0:){seconds}`  
   `set a timer for (0..240){seconds} seconds (0:){minutes}`  
 
-6. DuckDuckGo: Send text to a search machine and speak the returned text. You can use your own slotnames. Just list the slotnames into `slots`.  
+7. DuckDuckGo: Send text to a search machine and speak the returned text. You can use your own slotnames. Just list the slotnames into `slots`.  
   Example:  
   `[DuckDuckGo]`  
   `what do you know about the album ($albums){album} [ from ($artists){artist}]  (:){slots:album artist}`  
+
+Before you can use the next two intents you need to create a slots file `birthdays` with the correct structure. For every person the birthday must be given. You can use another name for the slots file. Take care to use the correct name in the intent!  
+  Example:  
+  jane:1-1-1980  
+  (grandma smith):20-2-1940  
+  (john cleese):27-10-1939  
+  ...  
+If the name contains spaces, use parentheses () around the name
+Only two formats for dates are accepted: YYYY-MM-DD or DD-MM-YYYY. Only hyphens and digits are permitted, the year is always 4 digits, the month and day may be 1 or 2 digits long.  
+The intents with birthdays are:  
+
+7. GetAge: How many years old is someone.   
+  Example:  
+  `[GetAge]`  
+  `how old is  ($birthdays){birthday}`  
+
+9. Birthdays: Is it someones birthday or are there upcoming birthdays in the coming month?  
+  Example:  
+  `[Birthdays]`  
+  `is it somebody s birthday`  
+  `are there upcoming birthday s`  
+
+
 
 ## Domoticz
 Class IntentDomo implements intents for Domoticz. Every intent accepts parameters.  
@@ -124,7 +151,7 @@ Class IntentDomo implements intents for Domoticz. Every intent accepts parameter
   These will be replaced by the value as received from Domoticz  
   Example:  
   `[DomoSun]`  
-  `when does the sun set (:){the sunset is at SUNSET it will be dark at DUSK`  
+  `when does the sun set (:){speech:the sunset is at SUNSET it will be dark at DUSK}`  
 
 ## Kodi
 To be done
