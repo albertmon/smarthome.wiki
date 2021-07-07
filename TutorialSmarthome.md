@@ -101,9 +101,9 @@ The intents with birthdays are:
   `[GetAge]`  
   `how old is  ($birthdays){birthday}`  
 
-9. Birthdays: Is it someones birthday or are there upcoming birthdays in the coming month?  
+9. BirthDays: Is it someones birthday or are there upcoming birthdays in the coming month?  
   Example:  
-  `[Birthdays]`  
+  `[BirthDays]`  
   `is it somebody s birthday`  
   `are there upcoming birthday s`  
 
