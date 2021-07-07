@@ -92,8 +92,9 @@ Before you can use the next two intents you need to create a slots file `birthda
   (grandma smith):20-2-1940  
   (john cleese):27-10-1939  
   ...  
-If the name contains spaces, use parentheses () around the name
-Only two formats for dates are accepted: YYYY-MM-DD or DD-MM-YYYY. Only hyphens and digits are permitted, the year is always 4 digits, the month and day may be 1 or 2 digits long.  
+If the name contains spaces, use parentheses () around the name  
+NOTE: Only two formats for dates are accepted: YYYY-MM-DD or DD-MM-YYYY. Only hyphens and digits are permitted, the year is always 4 digits, the month and day may be 1 or 2 digits long.  
+NOTE: The slotname MUST be birthdays, otherwise the BirthDays intent will not work!  
 The intents with birthdays are:  
 
 7. GetAge: How many years old is someone.   
