@@ -1,7 +1,8 @@
 # Smarthome Wiki
 
-***
-[Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home
+## Domoticz and Rhasspy
+* [Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home  
+* [DomoRhasppy](How to let domoticz speak notifications) - On event, let Rhasspy speak a notification
 
 
 ## Installing
