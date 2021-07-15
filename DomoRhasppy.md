@@ -1,0 +1,1 @@
+How to let domoticz speak notifications - On event, let Rhasspy speak a notification
