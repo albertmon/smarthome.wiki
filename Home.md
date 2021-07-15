@@ -2,8 +2,7 @@
 
 ## Domoticz and Rhasspy
 * [Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home  
-* [Send Domoticz Notifications to Rhasppy](How to let domoticz speak notifications) - On event, let Rhasspy speak a notification
-
+* [How to let domoticz speak notifications](Send-Domoticz-Notifications-to-Rhasppy) - On event, let Rhasspy speak a notification
 
 ## Installing
 * [Raspberry Pi](InstallRaspberryPi) - Learn how to prepare a Raspberry Pi for Home Automation
