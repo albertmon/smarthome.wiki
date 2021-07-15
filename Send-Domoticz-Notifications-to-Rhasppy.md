@@ -12,14 +12,16 @@ What you need:
 **First setup the http connection to Rhasspy**  
 1. In Domoticz goto `SETUP > SETTINGS` and select the tab `NOTIFICATIONS`
 2. Goto the part labeled: `CUSTOM HTTP/ACTION`  
+    * Set field `Enabled` Checked
     * In field `URL/Action` enter the URL for Rhasspy. E.g.: `http://localhost:12101/api/text-to-speech`
     * In field `POST Data`: enter `#MESSAGE`
     * In field `POST Content-Type`: enter `text/plain`
+    * **Do not forget to push button**: `Apply Settings`
 
 **Then create (spoken) notification(s):**  
 1. In Domoticz select the tab `SWITCHES`, `TEMPERATURE`, `WEATHER` or `UTILITY`
 1. Click on `NOTIFICATION` of the switch or sensor
 1. Add a notification:
     * Enter your notification parameters: `Type:`, `When:`, `Value:`, `Priority:`  	
-    * In field `Custom Message`: enter your text to speak. E.g.: `the tablelamp is witched on`  
+    * In field `Custom Message`: enter your text to speak. E.g.: `the tablelamp is switched on`  
     * In field `Active Systems`: enable ONLY `http`  
