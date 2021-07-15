@@ -2,12 +2,12 @@
 
 ### In this How to, you learn your Rhasspy speak Domoticz notifications.  
 What you need:  
-Your Rhasspy url e.g. http://localhost  
-Your Rhasspy port: default 12101  
-The api call: /api/text-to-speech  
-**NOTE**:  
+* Your Rhasspy url e.g. `http://localhost` or `http://192.168.0.123`  
+* Your Rhasspy port: default 12101  
 > Rhasspy is probably running in a Docker container.  
-> To be able to call the Rhasspy API, be sure that the Rhasspy port is exposed by the Docker run command `-p` parameter. E.g.: `-p 12101:12101`  
+> To be able to call the Rhasspy API, be sure that the Rhasspy port is exposed by the Docker run command `-p` parameter.  
+> E.g.: `-p 12101:12101`  
+* The api call: /api/text-to-speech  
 
 **First setup the http connection to Rhasspy**  
 1. In Domoticz goto `SETUP > SETTINGS` and select the tab `NOTIFICATIONS`
