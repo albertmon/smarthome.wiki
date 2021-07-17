@@ -3,6 +3,8 @@
 ## Domoticz and Rhasspy
 * [Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home  
 * [How to let domoticz speak notifications](Send-Domoticz-Notifications-to-Rhasppy) - On event, let Rhasspy speak a notification
+* [MaryTTS](MaryTTS) - How to use MaryTTS to replace Espeak  
+
 
 ### Install How To's
 * [Raspberry Pi](InstallRaspberryPi) - Learn how to prepare a Raspberry Pi for Home Automation
