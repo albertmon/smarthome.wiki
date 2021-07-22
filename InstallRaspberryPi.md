@@ -1,16 +1,16 @@
 # Quick install of Raspberry Pi
 
-This page contains basic instructions for the headless installation and initial configuration of Raspberry Pi OS  
+This page contains basic instructions for the headless installation and initial configuration of Raspberry Pi OS.  
 Headless means that you don't need a screen, keyboard or mouse. You only need a PC with a ssh client (PuTTY or another)  
-This page is a compilation of documentation on [Raspberry Pi .org](https://www.raspberrypi.org/documentation/) and some searches for fixes on the internet  
-I have tried to keep it as simple as possible  
-You need access to a PC/Laptop (I used a windows PC) and (opionally) a router
-You need a working WiFi network
-You need a card reader on your PC/Laptop
+This page is a compilation of documentation on [Raspberry Pi .org](https://www.raspberrypi.org/documentation/) and some searches for fixes on the internet.  
+I have tried to keep it as simple as possible.  
+You need access to a PC/Laptop (I used a windows PC) and (opionally) a router  
+You need a working WiFi network  
+You need a card reader on your PC/Laptop  
 
 ### Install Raspberry Pi OS using Raspberry Pi Imager
 * In your browser: goto [https://www.raspberrypi.org/software/](https://www.raspberrypi.org/software/) and download the imager.  
-* Start the imager (If not started)
+* Start the imager (If not started):
 > * Choose Raspberry OS (With or without Desktop)  
 >   If you choose without, you cannot use VNC!  
 > * Put your memory card in your PC
@@ -19,14 +19,16 @@ You need a card reader on your PC/Laptop
 * After the writing and verifying, you can remove the memorycard and press Continue
   Now insert the memorycard into your PC again
 > According to Windows your memory card has 2 partititions, but Windows will recognize only one and asks you to allow formatting  
-> DO NOT FORMAT!! Your Raspberry Pi will be cleverer and will recognize both partitions! 
-* We want (and can) add files to the boot partition. This partition is recognized by Windows and labeled `boot`  
+> DO NOT FORMAT!! Your Raspberry Pi will be cleverer and will recognize all partitions! 
+* We want (and can) add files to the boot partition.  
+  This partition is recognized by Windows and labeled `boot`  
+  **To enable ssh access:**  
   Open your File Explorer,  
-  create an empty file in the boot directory of the memory card and name it `ssh`  
+  create an empty file in the root directory of the boot partition of the memory card and name it `ssh`  
+  **To enable WiFi:**  
   Open a text editor (e.g. Notepad++)  
-  Create a file in the boot directory of the memory card and  
-  name it `wpa_supplicant` and  
-  give it the following content  
+  Create a file in the root directory of the boot partition of the memory card and  
+  name it `wpa_supplicant` with the following content  
 > `ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev`  
 > `update_config=1`  
 > `country=NL`  
