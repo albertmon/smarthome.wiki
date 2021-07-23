@@ -30,5 +30,5 @@ As you can see on DockrHub, there are many programs that can be run with a preco
 In our SmartHome we will use docker where possible. We don't have to install all kinds of extra software. When we want another version, we can remove the container(s) and obsolete image(s) and start again.
 
 The docker architecture looks like this:
-picture
+![docker-architecture](images/docker-architecture.svg)
 
