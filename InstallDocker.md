@@ -7,10 +7,10 @@ On the docker site this question is answered:
 I will try to give a simpler answer  
 
 If you want to use a computer program, you need a computer that can run that program.  
-A program for Windows cannot run on a Mac or Linux without the assistence of other programs.  
 If you have many programs, with different prerequisites, you can get into trouble. Especially when these prerequisites contradict each other.  
 Here Docker comes to the rescue.  
 With Docker you can build an environment exclusively for the application you want to use.  
+Another advantage is that you can remove the installation just by removing a docker image. 
 ### Container
 In Docker terminology such an environment is called a **_Container_**.  
 Docker will take care of all communication to and from the container including starting and stopping.  
