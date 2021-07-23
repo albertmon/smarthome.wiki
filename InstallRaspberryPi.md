@@ -1,6 +1,8 @@
 # Quick install of Raspberry Pi
 
 This page contains basic instructions for the headless installation and initial configuration of Raspberry Pi OS.  
+***
+
 Headless means that you don't need a screen, keyboard or mouse. You only need a PC with a ssh client (PuTTY or another)  
 This page is a compilation of documentation on [Raspberry Pi .org](https://www.raspberrypi.org/documentation/) and some searches for fixes on the internet.  
 I have tried to keep it as simple as possible.  
@@ -83,3 +85,7 @@ We already set the WLAN Country
 
 Reboot when you get the option to Reboot
 
+
+***
+Up: [Wiki Home](Home)
+Next: [Install Docker](InstallDocker)
