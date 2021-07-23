@@ -8,6 +8,7 @@
 
 ### Install How To's
 * [Raspberry Pi](InstallRaspberryPi) - Learn how to prepare a Raspberry Pi for Home Automation
+* [Install Docker](InstallDocker) - Learn about Docker and how to install it
 * [Kodi](InstallKodi) - Learn how to install the Kodi Media player
 * [Domoticz](InstallDomoticz) - Learn how to install Domoticz, to operate your lights and other stuff in your home
 * [Rhasspy](InstallRhasspy) - Learn how to install Rhasspy, the Voice Assistant that is under **your** control
