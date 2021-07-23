@@ -45,18 +45,18 @@ On the left you see the three ways to build/pull/run images and containers using
 In the middle you see the docker daemon and its parts  
 On the right you see the registry (Docker Hub) where ready-to-use images are available for download  
 
-##Docker Install
+## Docker Install
 The original full install manual for the Raspberry Pi can be found at  
   [https://docs.docker.com/engine/install/debian/](https://docs.docker.com/engine/install/debian/)  
 
-The simple one is (assuming no docker is installed):
+The simple one is (assuming no docker is installed):  
 Docker provides a convenience script to install Docker into development environments quickly and non-interactively. We will use it for our production environment.  
 Always examine scripts downloaded from the internet before running them locally. Before installing, make yourself familiar with potential risks and limitations of the convenience script.  
 
 1. Download the convenience script and save it as get-docker.sh.  
    This is a shell-script that does all the work.  
    You can download it at [https://get.docker.com](https://get.docker.com)  
-   Execute the following code:
+   Execute the following code:  
    `curl -fsSL https://get.docker.com -o get-docker.sh`  
 2. Execute the script to see what will be done (Dry-run)  
    `DRY_RUN=1 sh ./get-docker.sh`  
@@ -64,4 +64,7 @@ Always examine scripts downloaded from the internet before running them locally.
    `sudo sh get-docker.sh`  
    The script installs dependencies and recommendations without asking for confirmation. This may install a large number of packages.
  
-Docker is installed. The docker service starts automatically on Raspberry Pi (Debian based distribution). 
+Docker is installed. The docker service starts automatically on Raspberry Pi (Debian based distribution).  
+> **Note**:  
+> Docker is running with root privileges.  
+> This means that inside the container you have root privileges on your Raspberry. This can have security impact. Always be aware of the consequences.  
