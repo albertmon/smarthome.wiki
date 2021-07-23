@@ -39,7 +39,7 @@ On the left you see the three ways to build/pull/run images and containers using
   Create an image by downloading it from the Docker Hub  
 * `docker run`  
   Run an image in a container (does a pull when the image is not available locally)  
-  The conatiner is run by the docker daemon, more than one container from the same image can be run!  
+  The container is run by the docker daemon, more than one container from the same image can be run!  
 
 
 In the middle you see the docker daemon and its parts  
