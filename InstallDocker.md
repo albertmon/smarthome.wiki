@@ -32,3 +32,16 @@ In our SmartHome we will use docker where possible. We don't have to install all
 The docker architecture looks like this:
 ![docker-architecture](images/docker-architecture.svg)
 
+On the left you see the three ways to build/pull/run images and containers using the docker command  
+* docker build  
+  create an image from a Dockerfile and store it in the docker environment  
+* docker pull  
+  create an image by downloading it from the Docker Hub  
+* docker run  
+  run an image in a container (does a pull when the image is not available locally)  
+  The image is run by the docker daemon  
+
+
+In the middle you see the docker daemon and its parts  
+On the right you see the registry (Docker Hub) where ready-to-use images are available for download  
+
