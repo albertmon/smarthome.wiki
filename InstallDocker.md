@@ -16,7 +16,7 @@ In Docker terminology such an environment is called a **_Container_**.
 Docker will take care of all communication to and from the container including starting and stopping.  
 ### Image
 Before you can run a _container_, you have to build one. Just like filling a shipping container with goods you want to ship. This is called an **_Image_**.
-With Docker you can run an _image _in more than one _container_, on more than one computer. Another benefit of this setup: you can easily add computing power to your application.  
+With Docker you can run an _image_ in more than one _container_, on more than one computer. Another benefit of this setup: you can easily add computing power to your application.  
 ### Dockerfile
 So the first step to use Docker is building Images. You can do this by yourself, by creating a Dockerfile.  
 In the Dockerfile you tell Docker what you need in your Image to run your application: which version of which operating system, which services or other software, which files and all other things needed in your Image. It is a kind of recipe.  
@@ -58,13 +58,24 @@ Always examine scripts downloaded from the internet before running them locally.
    You can download it at [https://get.docker.com](https://get.docker.com)  
    Execute the following code:  
    `curl -fsSL https://get.docker.com -o get-docker.sh`  
-2. Execute the script to see what will be done (Dry-run)  
+2. (Optional) Execute the script to see what will be done (Dry-run)  
    `DRY_RUN=1 sh ./get-docker.sh`  
 3. Execute the script as root to do the real install   
    `sudo sh get-docker.sh`  
-   The script installs dependencies and recommendations without asking for confirmation. This may install a large number of packages.
- 
+   The script installs dependencies and recommendations without asking for confirmation. This may install a large number of packages.  
 Docker is installed. The docker service starts automatically on Raspberry Pi (Debian based distribution).  
 > **Note**:  
 > Docker is running with root privileges.  
-> This means that inside the container you have root privileges on your Raspberry. This can have security impact. Always be aware of the consequences.  
+> This can have a severe security impact if your container can access files outside the container.  
+> Always be aware of the consequences.  
+
+If you want to run and manage docker as non-root user (e.g. `pi`) without using sudo, execute the next commands:  
+
+4. Create a group `docker`  
+   `sudo groupadd docker`  
+5. Add yourself (user pi) to the `docker` group:  
+  `sudo usermod -aG docker $USER`  
+6. (Optional) Test docker by running Hello World. This is a simple docker image in the Docker Hub:  
+  `docker run hello-world`  
+
+For more info see [Docker Cheat Sheet](DockerCheatSheet)
