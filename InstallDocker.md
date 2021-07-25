@@ -75,6 +75,9 @@ If you want to run and manage docker as non-root user (e.g. `pi`) without using 
    `sudo groupadd docker`  
 5. Add yourself (user pi) to the `docker` group:  
   `sudo usermod -aG docker $USER`  
+
+Before you can use docker without sudo you have to logout and login again (or run `newgrp docker`)  
+
 6. (Optional) Test docker by running Hello World. This is a simple docker image in the Docker Hub:  
   `docker run hello-world`  
 
