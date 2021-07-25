@@ -53,6 +53,15 @@ Save the public key text. For every server/user combination you want to use with
 
 OpenSSH must be installed on the server
 
+**IMPORTANT**  
+The directory `.ssh` and the file `authorized_keys` must be ONLY readable and writable for the user!
+
+You can do this by executing the following commands:
+
+> `cd ~/.ssh`  
+> `chmod 700 .`  
+> `chmod 600 authorized_keys`  
+
 ### Step 3. Configure PuTTY
 
 Open PuTTY. You see the Session tab:
