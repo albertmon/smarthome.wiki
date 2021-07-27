@@ -12,6 +12,7 @@
 * [How to let domoticz speak notifications](Send-Domoticz-Notifications-to-Rhasppy) - On event, let Rhasspy speak a notification
 * [MaryTTS](MaryTTS) - How to use MaryTTS to replace Espeak  
 
-### Miscellaneous Tutorials
+### Miscellaneous Tutorials and How-to's
 * [Public Key Authentication - Using-PuTTY and Pageant](Public-Key-Authentication---Using-PuTTY-and-Pageant)  
-  Learn how to connect safely to your Raspberry Pi with PuTTY without entering a password (only once for all your connections)
+  Learn how to connect safely to your Raspberry Pi with PuTTY without entering a password (only once for all your connections)  
+* [Docker Cheat Sheet](DockerCheatSheet) - Frequently used Docker Commands
