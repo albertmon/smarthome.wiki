@@ -11,7 +11,7 @@
 * [Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home  
 * [How to let domoticz speak notifications](Send-Domoticz-Notifications-to-Rhasppy) - On event, let Rhasspy speak a notification
 * [MaryTTS](MaryTTS) - How to use MaryTTS to replace Espeak  
-
+* [Domoticz Zigbee MQTT](HowToDomoticzZigbeeMQTT) - How to use Zigbee in Domoticz  
 ### Miscellaneous Tutorials and How-to's
 * [Public Key Authentication - Using-PuTTY and Pageant](Public-Key-Authentication---Using-PuTTY-and-Pageant)  
   Learn how to connect safely to your Raspberry Pi with PuTTY without entering a password (only once for all your connections)  
