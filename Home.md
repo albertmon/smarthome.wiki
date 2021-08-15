@@ -16,4 +16,4 @@
 * [Public Key Authentication - Using-PuTTY and Pageant](Public-Key-Authentication---Using-PuTTY-and-Pageant)  
   Learn how to connect safely to your Raspberry Pi with PuTTY without entering a password (only once for all your connections)  
 * [Docker Cheat Sheet](DockerCheatSheet) - Frequently used Docker Commands  
-* [Samba install](SambaInstall) - The simplest how to to share a linux directory
+* [Samba install](InstallSamba) - The simplest how to to share a linux directory
