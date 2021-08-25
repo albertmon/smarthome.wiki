@@ -45,6 +45,11 @@ On the left you see the three ways to build/pull/run images and containers using
 In the middle you see the docker daemon and its parts  
 On the right you see the registry (Docker Hub) where ready-to-use images are available for download  
 
+See also: [Docker Cheat Sheet](DockerCheatSheet)  
+
+
+***
+
 ## Docker Install
 The original full install manual for the Raspberry Pi can be found at  
   [https://docs.docker.com/engine/install/debian/](https://docs.docker.com/engine/install/debian/)  
@@ -81,4 +86,10 @@ Before you can use docker without sudo you have to logout and login again (or ru
 6. (Optional) Test docker by running Hello World. This is a simple docker image in the Docker Hub:  
   `docker run hello-world`  
 
-For more info see [Docker Cheat Sheet](DockerCheatSheet)
+## Docker-compose Install
+**See also:** [https://docs.docker.com/compose/](https://docs.docker.com/compose/)  
+> _Compose is a tool for defining and running multi-container Docker applications. With Compose, you use a YAML file to configure your application’s services. Then, with a single command, you create and start all the services from your configuration._  
+The simplest way to install docker-compose is using python pip.  
+
+Just type:  
+> `sudo pip3 install docker-compose`  
