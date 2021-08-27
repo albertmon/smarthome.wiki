@@ -17,10 +17,10 @@ Depending on your needs you must have
 1. Remote controlled switches, sensors etc. 433Mhz or Zigbee
 
 ## Install your Raspberry Pi
-Install your Raspberry Pi with the distributionFor the installation and configuration we use docker-compose. This makes all installation activities easy and keeps your system clean.
+Install your Raspberry Pi (RPi) with the distribution including desktop (you can use this on your touch-screen)  
 Follow the instructions on the official RaspberryPi website: [https://www.raspberrypi.org/documentation/computers/getting-started.html](https://www.raspberrypi.org/documentation/computers/getting-started.html)  
 
-When your raspberry pi is up and running, connect to it:
+When your RPi is up and running, connect to it:
 * [Using Putty](../using-putty)
 * [Using VNC](../using-vnc)
 
