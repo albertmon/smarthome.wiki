@@ -25,42 +25,64 @@ When your RPi is up and running, connect to it:
 * [Using VNC](../using-vnc)
 
 On the RPi get the smarthome software from github:
-> `git clone https://github.com/albertmon/smarthome.git`  
+First check if git is installed:
 
-goto the downloaded repository:  
-> `cd smarthome`
+> `git --version`
 
-Check your system and update/upgrade  
-> `sudo scripts/system-check`
+When this command returns an error execute:
 
-The tasks to perform are:  
-2. [Install docker-compose](#install-docker-compose)  
-3. [Install and configure MQTT](#install-and-configure-mqtt) (or use existing MQTT)  
-4. [Install and configure Zigbee2MQTT](#install-and-configure-zigbee2mqtt)  
-5. [Install Domoticz Zigbee2MQTT plugin](#install-domoticz-zigbee2mqtt-plugin)  
-6. [Configure Domoticz](#configure-domoticz)  
+> `sudo apt install git`
 
-## Install docker-compose  
-The simplest way to install docker-compose (after installing docker) is by using pip (package installer for Python).  
-Make sure you have pip3 installed by running
-> `pip3 --version`  
+Install the smarthome software
+  
+You have to perform the next tasks:  
 
-If this commands returns an error, you have to install pip3:  
+1. Decide what you want and need:  
+   * Decide where you want the software installed  
+     I suggest a directory in your Home diectory with a simple name e.g. `smart`, or `domo`
+   * Do you want to install Domoticz?  
+     * Do you use a Zigbee transceiver?  
+     * Do you use an RFX or RFLink transceiver?  
+   * Do you want to install Rhasspy?  
+     * If so, what language do you want
+     * What is your sound device?  
 
-> `sudo apt update`  
-> `sudo apt install python3-venv python3-pip`  
+1. Set up the necessary software
+   * Install the smarthome software.  
+     The smarthome software contains tools and for the installation of Domoticz and Rhasspy.  
+     You also get configuration files and additional software for Rhasspy to get it working (in English and Nederlands)    
+     Create the directory where all the stuff will come:
+     > `mkdir ~/domo`  
+     > `cd ~/domo`  
+     > `git clone https://github.com/albertmon/smarthome.git`  
 
-Install docker-compose:  
+     Now you can run scripts to install and configure the necessary software
 
-> `sudo pip3 install docker-compose`  
+   * Check your system and update/upgrade and install necessary packages  
+     Run the script that checks the necessary packages or adds them to your pi (docker, python pip  etc.)  
+     > `sudo smarthome/scripts/system-check` 
+     Now run the script that will install everyting using [docker-compose](https://docs.docker.com/compose/)  
+     It will also create a tool in $HOME/bin called `doco` (I am lazy and did not want to type docker-compose everytime).
+     **`dc`** is a very old UNIX program and I did not want to hide it, so I settled for doco. For some functions you get a shorthand
+     (e.g. dcup to rebuild an start all containers)   
+     The script will want to know several configuration variables (and give reasonable default suggestions)
+     > `sudo smarthome/scripts/software-setup`  
+
+If all went well, you can start your Home automation system with:
+> `dcup`
+
+The tasks performed were:  
+1. [Configure MQTT](#install-and-configure-mqtt) (or use existing MQTT)  
+1. [Configure Zigbee2MQTT](#install-and-configure-zigbee2mqtt)  
+1. [Install Domoticz Zigbee2MQTT plugin](#install-domoticz-zigbee2mqtt-plugin)  
+1. [Configure Domoticz](#configure-domoticz)  
 
 ## Install and configure MQTT  
-
+There is not much configuring to do here  
+TODO  
 ## Install and configure Zigbee2MQTT  
-
-A simple (my preferred) way of connecting Zigbee devices to Domoticz is using **docker-compose**  
-See [InstallDocker](../InstallDocker)  
-
+TODO  
 ## Install Domoticz Zigbee2MQTT plugin  
+TODO  
 ## Configure Domoticz  
-
+TODO  
