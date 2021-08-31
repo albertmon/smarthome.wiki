@@ -39,7 +39,7 @@ You have to perform the next tasks:
 
 1. Decide what you want and need:  
    * Decide where you want the software installed  
-     I suggest a directory in your Home diectory with a simple name e.g. `smart`, or `domo`
+     I suggest a directory in your Home directory with a simple name e.g. `smart`, or `domo`
    * Do you want to install Domoticz?  
      * Do you use a Zigbee transceiver?  
      * Do you use an RFX or RFLink transceiver?  
@@ -51,38 +51,39 @@ You have to perform the next tasks:
    * Install the smarthome software.  
      The smarthome software contains tools and for the installation of Domoticz and Rhasspy.  
      You also get configuration files and additional software for Rhasspy to get it working (in English and Nederlands)    
-     Create the directory where all the stuff will come:
+     Create the directory where all the smarthome stuff will come. You can choose any name you want. I will name it **`domo`** in my commands. :
      > `mkdir ~/domo`  
      > `cd ~/domo`  
      > `git clone https://github.com/albertmon/smarthome.git`  
 
+     Create a directory where your installation must come. You can choose any name you want. I will name it **`system`** in my commands.  
+     > `mkdir system`  
+     > `cd system`  
+     
      Now you can run scripts to install and configure the necessary software
 
    * Check your system and update/upgrade and install necessary packages  
      Run the script that checks the necessary packages or adds them to your pi (docker, python pip  etc.)  
-     > `sudo smarthome/scripts/system-check` 
+
+     > `sudo ../smarthome/scripts/system-check` 
+
      Now run the script that will install everyting using [docker-compose](https://docs.docker.com/compose/)  
      It will also create a tool in $HOME/bin called `doco` (I am lazy and did not want to type docker-compose everytime).
      **`dc`** is a very old UNIX program and I did not want to hide it, so I settled for doco. For some functions you get a shorthand
      (e.g. dcup to rebuild an start all containers)   
-     The script will want to know several configuration variables (and give reasonable default suggestions)
-     > `sudo smarthome/scripts/software-setup`  
+     The script will want to know several configuration variables (and give reasonable default suggestions)  
 
-If all went well, you can start your Home automation system with:
-> `dcup`
+     > `sudo ../smarthome/scripts/software-setup`  
 
-The tasks performed were:  
-1. [Configure MQTT](#install-and-configure-mqtt) (or use existing MQTT)  
-1. [Configure Zigbee2MQTT](#install-and-configure-zigbee2mqtt)  
-1. [Install Domoticz Zigbee2MQTT plugin](#install-domoticz-zigbee2mqtt-plugin)  
-1. [Configure Domoticz](#configure-domoticz)  
+If all went well, you can now start your Home automation system with:
 
-## Install and configure MQTT  
-There is not much configuring to do here  
-TODO  
-## Install and configure Zigbee2MQTT  
-TODO  
-## Install Domoticz Zigbee2MQTT plugin  
-TODO  
-## Configure Domoticz  
-TODO  
+> `dcup`  
+
+
+    If `dcup` returns: -bash: dcup: command not found 
+    (or something like this) you must logout and login again on your pi  
+
+All systems are running (enter dctop or dcps to check) but no lamps will be switched and no voice control is possible  
+You will have to tell the computer about your lamps and other things and learn the computer to understand you when you speak and learn to talk back.
+For more information click [here](../Home#the-simplest-way)  
+
