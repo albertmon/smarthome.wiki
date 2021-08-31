@@ -3,26 +3,27 @@
 ## Make sure you have the hardware
 Depending on your needs you must have
 1. A computer   
-  For the computer we selected the Raspberry 4 with  
+  For the computer we selected the Raspberry 4 [(see here)](https://www.raspberrypi.org/products/) with  
    * memory: 4Gb or 8 Gb (preferred with Rhasspy),  
    * power adapter: 3A or 5A (with more than 1 transceiver or touch display),  
-   * MicroSDHC memory card 32Gb or larger (for your music library with Kodi)  
+   * MicroSDHC memory card 32Gb or larger (if you want to copy your music library for use with Kodi: No network traffic)  
    * Touch Display: Optional for easy manual control of Domoticz  
 1. Hardware to communicate with sensors and switches:  
    Depending on your switches and sensors:
      * RFXCOM-XL (or other) Transceiver 433.92 Mhz  
      * Zigbee Dongle. We chose **CC2531**, but other hardware is now recommended for Zigbee2MQTT (see [here](https://www.zigbee2mqtt.io/information/supported_adapters.html))  
 1. Only when using Rhasspy or other voice communication:  
-     * Speaker and microphone (we use Jabra Speak 410)  
-1. Remote controlled switches, sensors etc. 433Mhz or Zigbee
+     * (USB) Speaker and microphone (we use Jabra Speak 410, but other can be used)  
+1. Remote controlled switches, sensors etc. 433Mhz or Zigbee. You can buy them almost everywhere.  
+  **Make sure your controller device can communicate with your sensors and switches.**  
 
 ## Install your Raspberry Pi
 Install your Raspberry Pi (RPi) with the distribution including desktop (you can use this on your touch-screen)  
 Follow the instructions on the official RaspberryPi website: [https://www.raspberrypi.org/documentation/computers/getting-started.html](https://www.raspberrypi.org/documentation/computers/getting-started.html)  
 
 When your RPi is up and running, connect to it:
-* [Using Putty](../using-putty)
-* [Using VNC](../using-vnc)
+* Using Putty Download from [www.putty.org](https://www.putty.org/)
+* Using VNC Download from [www.realvnc.com](https://www.realvnc.com/en/connect/download/viewer/)
 
 On the RPi get the smarthome software from github:
 First check if git is installed:
