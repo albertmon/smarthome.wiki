@@ -13,13 +13,14 @@ So I have made the [smarthome repository](https://github.com/albertmon/smarthome
 **This is a work in progress**.  
 Please feel free to open a [discussion](https://github.com/albertmon/smarthome/discussions) when you have problems or suggestions for improvement.  
 
-Or just use the one of the links in [Install How To's](#install-how-tos), [Domoticz an Rhasspy](#domoticz-and-rhasspy) or [Miscellaneous Tutorials and How-to's](#miscellaneous-tutorials-and-how-tos)
+Or just use the one of the links in [Install How To's](#install-how-tos), [Domoticz and Rhasspy miscellaneous info pages](#domoticz-and-rhasspy-miscellaneous-info-pages) or [General miscellaneous Tutorials and How-to's](#general-miscellaneous-tutorials-and-how-tos)
 
 
 ## The simplest way
 To start, you can follow [the Step-By-Step Guide](Step-By-Step)  
 
-### Install How To's (If you did not follow the Step-By-Step Guide)
+### Install How To's  
+  (If you did not follow the Step-By-Step Guide)
 * [Raspberry Pi](InstallRaspberryPi) - Learn how to prepare a Raspberry Pi for Home Automation
 * [Docker](InstallDocker) - Learn about Docker and how to install it 
 * [Domoticz](https://www.domoticz.com/wiki/Main_Page) - Link to Domoticz website. Learn how to install Domoticz, to operate your lights and other stuff in your home
