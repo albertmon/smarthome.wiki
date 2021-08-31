@@ -13,8 +13,11 @@ So I have made the [smarthome repository](https://github.com/albertmon/smarthome
 **This is a work in progress**.  
 Please feel free to open a [discussion](https://github.com/albertmon/smarthome/discussions) when you have problems or suggestions for improvement.  
 
-To start, you can follow [the Step-By-Step Guide](Step-By-Step)  
 Or just use the one of the links in [Install How To's](#install-how-tos), [Domoticz an Rhasspy](#domoticz-and-rhasspy) or [Miscellaneous Tutorials and How-to's](#miscellaneous-tutorials-and-how-tos)
+
+
+## The simplest way
+To start, you can follow [the Step-By-Step Guide](Step-By-Step)  
 
 ### Install How To's
 * [Raspberry Pi](InstallRaspberryPi) - Learn how to prepare a Raspberry Pi for Home Automation
