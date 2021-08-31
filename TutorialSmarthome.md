@@ -1,36 +1,15 @@
-# Introduction
-I wanted to have a "Smart" Home, but it had to be _**my**_ smart home, without any service provider like Google, Apple or Amazon.
-So the first and most important requirement was:  
-**The system must be offline/stand-alone without any need for external services.**  
-For home automation I chose Domoticz (Open Source, reliable community)  
-For voice assistent I chose Rhasspy (Open Source, reliable community)  
+After having done your first steps following [the Step-By-Step Guide](Step-By-Step), you may want to alter the intents, add strings to recognize, adding intents etc.
 
-# Rhasspy
-The installation of Rhasspy is described [here](https://rhasspy.readthedocs.io/en/latest/)  
-I will assume that Rhasspy is fully operational, Python3 and Git are installed.  
-Execute the following steps (it is possible that copying/editing must be done using `sudo`):
-1. Clone the smarthome repository in a directory of your choice, it will create a directory smarthome:  
-  `git clone https://github.com/albertmon/smarthome.git`
-2. Go to the rhasspy directory:  
-  `cd smarthome/rhasspy`
-3. Edit the file handler/intentconfig.py
-* Check the urls for each subsystem (Rhasspy, Domo, Kodi, Smart citizen (SmartCity)) for the correct address and port
-* Fixed strings are defined for speech that is returned by intents. Please add your language if it is not present. Just copy the `en` part, replace `en` by your language code (as used by rhasspy) and replace the english text with your translation.
-4. Set a shell variable to point to the correct profile directory. Default on the pi is: /home/pi/.config/rhasspy/profiles/en for english, nl for dutch etc.:  
-  `RHASSPY_PROFILE_DIR=/home/pi/.config/rhasspy/profiles/nl`
-5. Copy the file sentences.ini to the profile directory:  
-   `cp sentences.ini $RHASSPY_PROFILE_DIR`
-6. Copy the handler directory to the profile directory:  
-  `cp -r handler $RHASSPY_PROFILE_DIR`
-7. In your browser goto the Rhassy settings page and configure the intenthandler to local command  
-  Intent Handling: `Local Command`  
-  Program: `/profiles/**en**/handler/intenthandler.py`  
-  **Do not forget to change `en` with your language code!**
-Now you can use the default sentences.ini. But it will probable not work. You have to change your device (names) and the idx's for domoticz!
+This page explains the way you can alter, add or remove intents.
+
+* When you encounter problems, look in the logfile (it is located in the handler directory in volumes/rhasspy/profiles/xx/ where xx is your profile code (en, fr or nl etc)  
+* First carefully read the Rhasspy [documentation](https://rhasspy.readthedocs.io/en/latest/training/#sentencesini) about sentences.ini  
 
 # How to modify sentences.ini
-First read carefully the part about [sentences.ini in the Rhasspy Manual](https://rhasspy.readthedocs.io/en/latest/training/#sentencesini)  
-Look at the `sentences.ini` in the smarthome github ([look here](https://github.com/albertmon/smarthome/blob/main/rhasspy/sentences.ini)), edit and copy it to your Rhasspy profile dir.
+If you followed [the Step-By-Step Guide](Step-By-Step) you have already copied a sentences.ini with default intents.  
+If you haven't,  look at the `sentences.ini` in the smarthome github ([look here](https://github.com/albertmon/smarthome/blob/main/rhasspy/sentences.ini)), edit and copy it to your Rhasspy profile dir.
+All changes can be made in the Rhasspy User Interface http://\<your rhasspy pi\>:12101/sentences) (replace \<your rhasspy pi\> by the right IP-number or host)  
+
 ### Passing parameters   
 Much of the intent handling (as implemented) depends heavily on the tags mechanism. Tags are used to send parameters to the intent handler. In some contexts the term _slot_ is used for _tag_. (Technically: a _tag_ in sentences.ini is used to put a value in a _slot_ with the name of the tag)  
 Essentially there are 2 ways to pass parameters:
@@ -49,7 +28,7 @@ You can enhance the answer by adding parameters that will be replaced by the **o
   Example:  
   `[DomoSwitch]`  
   `put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}`  
-After switching On the reading lamp (36), Rhasspy will say: I put on the reading lamp. All parameters (state and idx) will be replaced by the original value, as Rhasspy heard it, so state will not be replaced by On, but by on (small difference) and idx not by 36 but by library lamp (big difference)
+After switching On the reading lamp (36), Rhasspy will say: I put on the reading lamp. All parameters (state and idx) will be replaced by the **original **value, as Rhasspy heard it, so state will not be replaced by **On**, but by **on** (small difference) and idx not by **36** but **by library lamp** (big difference)
 
 ## Standard Intents
 The intenthandler implements a small number of general purpose intents.  
@@ -59,20 +38,20 @@ The intenthandler implements a small number of general purpose intents.
   Example:  
   `[Dummy]`  
   `what is your status (:){speech:all systems are operational within normal parameters}`  
-2. Confirm: Used to give a positive answer to a question from Rhasspy  
+1. Confirm: Used to give a positive answer to a question from Rhasspy  
   Example:  
   `[Confirm]`  
   `yes [i do]`  
-3. Deny: Used to give a negative answer to a question from Rhasspy  
+1. Deny: Used to give a negative answer to a question from Rhasspy  
   Example:  
   `[Deny]`  
   `no [thanks]`  
-4. GetTime: Return the current time in hours and minutes  
-5. GetDate: Tell me what day it is today. Answer: today is monday september 9 2001  
+1. GetTime: Return the current time in hours and minutes  
+1. GetDate: Tell me what day it is today. Answer: today is monday september 9 2001  
   Example:   
   `[GetDate]`  
   `What day is today`  
-6. Timer: Set a timer in minutes and seconds and sound an alarm when expired  
+1. Timer: Set a timer in minutes and seconds and sound an alarm when expired  
   Parameter: `seconds` Number of seconds before sounding the alarm  
   Parameter: `minutes` Number of minutes before sounding the alarm  
   Example:   
@@ -81,12 +60,12 @@ The intenthandler implements a small number of general purpose intents.
   `set a timer for (0..240){minutes} minutes (0:){seconds}`  
   `set a timer for (0..240){seconds} seconds (0:){minutes}`  
 
-7. DuckDuckGo: Send text to a search machine and speak the returned text. You can use your own slotnames. Just list the slotnames into `slots`.  
+1. DuckDuckGo: Send text to a search machine and speak the returned text. You can use your own slotnames. Just list the slotnames into `slots`.  
   Example:  
   `[DuckDuckGo]`  
   `what do you know about the album ($albums){album} [ from ($artists){artist}]  (:){slots:album artist}`  
 
-Before you can use the next two intents you need to create a slots file `birthdays` with the correct structure. For every person the birthday must be given. You can use another name for the slots file. Take care to use the correct name in the intent!  
+**Before you can use** the next two intents you need to create a slots file `birthdays` with the correct structure. For every person the birthday must be given. You can use another name for the slots file. Take care to use the correct name in the intent!  
   Example:  
   jane:1-1-1980  
   (grandma smith):20-2-1940  
@@ -97,18 +76,21 @@ NOTE: Only two formats for dates are accepted: YYYY-MM-DD or DD-MM-YYYY. Only hy
 NOTE: The slotname MUST be birthdays, otherwise the BirthDays intent will not work!  
 The intents with birthdays are:  
 
-7. GetAge: How many years old is someone.   
+1. GetAge: How many years old is someone.   
   Example:  
   `[GetAge]`  
   `how old is  ($birthdays){birthday}`  
 
-9. BirthDays: Is it someones birthday or are there upcoming birthdays in the coming month?  
+1. BirthDay: What date is someone's day of birth.   
+  Example:  
+  `[BirthDay]`  
+  `when is  ($birthdays){birthday} s birthday`  
+
+1. BirthDays: Is it someones birthday or are there upcoming birthdays in the coming month?  
   Example:  
   `[BirthDays]`  
   `is it somebody s birthday`  
   `are there upcoming birthday s`  
-
-
 
 ## Domoticz
 Class IntentDomo implements intents for Domoticz. Every intent accepts parameters.  
@@ -147,6 +129,7 @@ Class IntentDomo implements intents for Domoticz. Every intent accepts parameter
   `how strong is the wind?`  
 
 5. DomoSun: Find values for dawn, sunrise, sunset and dusk and speak the result  
+  **Note**: This will work only if the location is set in the settings of Domoticz
   Parameter: `speech` = text to speak with the times retrieved  
   The speech string can contain the keywords DAWN, SUNRISE, SUNSET and DUSK  
   These will be replaced by the value as received from Domoticz  
