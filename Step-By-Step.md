@@ -117,5 +117,5 @@ Do NOT forget to save the settings and restart Rhasspy
 * When adding hardware you must restart the system (`dcrestart` or `sudo reboot`)
 * When the system does not seem to work you can check by calling `dctop`.  
   You should see many lines with process info for every subsystem  
-* For more info about the smarthome intenthandler goto 
+* For more info about the smarthome intenthandler goto [Tutorial Smarthome](TutorialSmarthome)
 
