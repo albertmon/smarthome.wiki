@@ -6,7 +6,7 @@ But it was time consuming to get everything working. Luckily I have more than 40
 After implementing Domoticz, I wanted a smarter system with Voice Control. So we implemented Rhasspy. Rhasspy uses Docker, so we installed Docker. Then we wanted Zigbee, so we installed Zigbee2MQTT, but that needed MQTT, so we installed Mosquitto. I also wanted to play music, so I installed Kodi, but that had to be operated by voice, so I built some scripts to arrange for it in Rhasspy.  
 
 All these extensions took a lot of time: finding the right hardware, installing and configuring, sometimes soldering hardware, flashing firmware and searching the internet for the best solution, avoiding bugs, avoiding the [dependency hell](https://en.wikipedia.org/wiki/Dependency_hell)  
-For normal users impossible to do, even for my technical friend, duw to the lack of Linux knowledge.  
+For normal users impossible to do, even for my technical friend, due to the lack of Linux knowledge.  
 When we had everything working, I cleaned up all the scripts and made this Wiki. 
 So I have made the [smarthome repository](https://github.com/albertmon/smarthome) with scripts to make life easy. This wiki should provide you with enough knowledge to implement your own smart-home.
 
