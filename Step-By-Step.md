@@ -33,7 +33,7 @@ When this command returns an error execute:
 
 > `sudo apt install git`
 
-Install the smarthome software
+## Install the smarthome software
   
 You have to perform the next tasks:  
 
@@ -85,5 +85,37 @@ If all went well, you can now start your Home automation system with:
 
 All systems are running (enter dctop or dcps to check) but no lamps will be switched and no voice control is possible  
 You will have to tell the computer about your lamps and other things and learn the computer to understand you when you speak and learn to talk back.
-For more information click [here](../Home#the-simplest-way)  
+
+## Configure Domoticz  
+If you do not use Domoticz you can skip this part  
+When you have followed the Step-By-Step Guide so far, Domoticz is running.  
+You can use the use your browser to read the [Domoticz Configuration](https://www.domoticz.com/wiki/Configuration) page in the Domoticz wiki  
+You can connect to Domoticz on your pi using the url:  
+> `http://\<ip or hostname of your pi\>:8080`  
+Where you must fill in the correct ip or hostname of your pi.  
+
+## Configure Rhasspy
+Now you can configure Rhasspy.  
+You can access your Rhasspy with the url:  
+> `http://\<ip or hostname of your pi\>:12101`  
+Where you must fill in the correct ip or hostname of your pi.  
+**If you changed the Rhasspy port you have to change 12101 by that port number**  
+
+Rhasspy has a good manual and it is good to read the Tutorials. You can read the documentation by clicking the last icon on the icon bar on the left.  
+
+Software to handle intents is located in the smarthome repository.  
+You can use this by copying it to the rhasspy profile directory:  
+
+> (cd to directory `system`)  `sudo cp -rp ../smarthome/rhasspy/* volumes/rhasspy/profiles/nl/`  
+
+After copying, you can configure Rhasspy to use this software by changing the Intent Handling settings:  
+Intent Handling : Local Command  
+Program : /profiles/nl/handler/intenthandler.py  
+
+Do NOT forget to save the settings and restart Rhasspy
+
+* When adding hardware you must restart the system (`dcrestart` or `sudo reboot`)
+* When the system does not seem to work you can check by calling `dctop`.  
+  You should see many lines with process info for every subsystem  
+* For more info about the smarthome intenthandler goto 
 
