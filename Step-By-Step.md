@@ -66,7 +66,7 @@ You have to perform the next tasks:
    * Check your system and update/upgrade and install necessary packages  
      Run the script that checks the necessary packages or adds them to your pi (docker, python pip  etc.)  
 
-     > `sudo ../smarthome/scripts/system-check` 
+     > `../smarthome/scripts/system-setup` 
 
      Now run the script that will install everyting using [docker-compose](https://docs.docker.com/compose/)  
      It will also create a tool in $HOME/bin called `doco` (I am lazy and did not want to type docker-compose everytime).
