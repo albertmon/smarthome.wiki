@@ -12,10 +12,11 @@
    First change the view so you can see and remove file name extensions.  
    * Click the tab View  
    * The checkbox `File name extensions` must be checked  
-   * In the boot directory right-click and choose `New \> Text Document`  
-   * Change the new of `New Text Document.txt` to `**ssh**`
+   * In the boot directory right-click and choose `New > Text Document`  
+   * Change the new of `New Text Document.txt` to `ssh`
+     Click `Yes` to answer the question _Are you sure?_
 1. Now we must enable Wifi and access to our wifi-router.  
-   This is done by creating a text file named `**wpa_supplicant.conf**`  
+   This is done by creating a text file named `wpa_supplicant.conf`  
    * Open a text editor (like notepad) and enter the following text:
     > `ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev`  
     > `update_config=1`  
