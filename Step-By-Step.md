@@ -20,10 +20,52 @@ Depending on your needs you must have
 ## Install your Raspberry Pi
 Install your Raspberry Pi (RPi) with the distribution including desktop (you can use this on your touch-screen)  
 Follow the instructions on the official RaspberryPi website: [https://www.raspberrypi.org/documentation/computers/getting-started.html](https://www.raspberrypi.org/documentation/computers/getting-started.html)  
+(Or use my [quick setup](../RPi-quick-setup))
 
-When your RPi is up and running, connect to it:
-* Using Putty Download from [www.putty.org](https://www.putty.org/)
-* Using VNC Download from [www.realvnc.com](https://www.realvnc.com/en/connect/download/viewer/)
+### Connect for the first time
+* Find the IP of your new RPi. See [how-to-find-your-ip-address](https://www.raspberrypi.org/documentation/computers/remote-access.html#how-to-find-your-ip-address) on raspberrypi.org  
+* Install [KiTTY](https://www.fosshub.com/KiTTY.html) or [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) or other _**ssh client**_ on your PC, Mac or Workstation  
+* Optional: Install [VNC-client](https://www.realvnc.com/en/connect/download/viewer/)  
+
+Login into your RPi by starting your ssh-client and connect to your RPi
+You will be prompted:
+
+  `    login as: pi`  
+  `    pi@192.168.1.123's password:`  
+  `    Linux raspberrypi 5.10.17-v7+ #1414 SMP Fri Apr 30 13:18:35 BST 2021 armv7l`  
+  `                                                                           `  
+  `    The programs included with the Debian GNU/Linux system are free software;  `  
+  `the exact distribution terms for each program are described in the         `  
+  `individual files in /usr/share/doc/*/copyright.                            `  
+  `                                                                           `  
+  `Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent          `  
+  `permitted by applicable law.                                               `  
+  `Last login: Fri May  7 16:07:34 2021                                       `  
+  `                                                                           `  
+  `SSH is enabled and the default password for the 'pi' user has not been changed.`  
+  `This is a security risk - please login as the 'pi' user and type 'passwd' to set a new password.`  
+  `                                                                           `  
+  `pi@raspberrypi:~ $ `  
+
+### Configuration
+First we modify some default settings.
+All these changes can be made with raspi-config.  
+
+At the prompt enter:  
+  > `sudo raspi-config`  
+
+and adjust the following settings:
+1. System Options > Password  
+   CHANGE THE PASSWORD (default: raspberrypi)
+   AND DO NOT FORGET IT
+1. System Options > Hostname  
+   Change the hostname (default: raspberrypi). Use only letters, digits or '-'  
+1. Interface Options > VNC  
+   Enable VNC (Optional)
+1. Localisation Options > Locale
+   Set your Language (You can add your locale. I recommend to keep it the default (english))  
+1. Localisation Options > Timezone
+   Set your Timezone
 
 On the RPi get the smarthome software from github:
 First check if git is installed:
@@ -52,7 +94,7 @@ You have to perform the next tasks:
    * Install the smarthome software.  
      The smarthome software contains tools and for the installation of Domoticz and Rhasspy.  
      You also get configuration files and additional software for Rhasspy to get it working (in English and Nederlands)    
-     Create the directory where all the smarthome stuff will come. You can choose any name you want. I will name it **`domo`** in my commands. :
+     Create the directory where all the smarthome stuff will come. You can choose any name you want. I will name it **`domo`** in my commands. 
      > `mkdir ~/domo`  
      > `cd ~/domo`  
      > `git clone https://github.com/albertmon/smarthome.git`  
