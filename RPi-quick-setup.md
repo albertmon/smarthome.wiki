@@ -1,9 +1,10 @@
-Warning: When using Windows Do NOT format the Memory card. There is no need to know for Windows waht is on the memory card. The Imager will know what to do. 
-1. Download (and install) the [RPi-imager](https://www.raspberrypi.org/software/)
+1. Download (and install) the [RPi-imager](https://www.raspberrypi.org/software/) (Only the first time)
+1. Insert your memory card.  
+   When using Windows ignore the warning about formatting, just click: `Cancel`  
 1. Start the RPi imager and 
   * select the recommended operating system: Raspberry Pi OS (32-bit) with Desktop  
-  * Select the correct Storage device. Double check that you are write to the right device!  
-1. Remove and reinsert the memory card. Do NOT format, just click Cancel (and ignore the warning)
+  * Select the correct Storage device. **Double check that you are write to the right device!**  
+1. Remove and reinsert the memory card. Again, **Do NOT format**, just click `Cancel` (and ignore the warning)
    You will see a device with the name `**boot**`
 1. First we will enable ssh connections.  
    This is done by creating an empty file in the boot partition named `ssh`  
