@@ -20,7 +20,7 @@ Depending on your needs you must have
 ## Install your Raspberry Pi
 Install your Raspberry Pi (RPi) with the distribution including desktop (you can use this on your touch-screen)  
 Follow the instructions on the official RaspberryPi website: [https://www.raspberrypi.org/documentation/computers/getting-started.html](https://www.raspberrypi.org/documentation/computers/getting-started.html)  
-(Or use my [quick setup](../RPi-quick-setup))
+(Or use my [quick setup](RPi-quick-setup))
 
 ### Connect for the first time
 * Find the IP of your new RPi. See [how-to-find-your-ip-address](https://www.raspberrypi.org/documentation/computers/remote-access.html#how-to-find-your-ip-address) on raspberrypi.org  
