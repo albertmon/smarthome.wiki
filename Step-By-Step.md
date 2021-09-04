@@ -65,7 +65,10 @@ and adjust the following settings:
 1. Localisation Options > Locale
    Set your Language (You can add your locale. I recommend to keep it the default (english))  
 1. Localisation Options > Timezone
-   Set your Timezone
+   Set your Timezone  
+1. Finish and Reboot  
+
+Connect and Login again (with your new password!)  
 
 On the RPi get the smarthome software from github:
 First check if git is installed:
