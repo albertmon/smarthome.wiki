@@ -5,7 +5,7 @@
   `sudo apt-get upgrade`  
   `sudo apt-get install samba`  
 2. Share your directory  
-  We assume your directory is /home/pi/Public  
+  We assume that the directory you want to share is `/home/pi/Public`  
   First set the access for the directory to Read/Write/Execute for all and add the sticky bit to avoid inadvertently removing the directory:  
   (if the directory does not exist execute: `mkdir /home/pi/Public`)
   `chmod 1777 /home/pi/Public`  
