@@ -26,7 +26,7 @@ Connect all your devices (Zigbee, RFX, Microphone, Speaker etc)
 
 Reboot  
 
-### Connect for the first time
+## Connect to your RPi for the first time
 * Find the IP of your new RPi. See [how-to-find-your-ip-address](https://www.raspberrypi.org/documentation/computers/remote-access.html#how-to-find-your-ip-address) on raspberrypi.org  
 * Install [KiTTY](https://www.fosshub.com/KiTTY.html) or [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) or other _**ssh client**_ on your PC, Mac or Workstation  
 * Optional: Install [VNC-client](https://www.realvnc.com/en/connect/download/viewer/)  
@@ -51,7 +51,7 @@ You will be prompted:
   `                                                                           `  
   `pi@raspberrypi:~ $ `  
 
-### Configuration
+### Configuration of your RPi
 First we modify some default settings.
 All these changes can be made with raspi-config.  
 
@@ -125,14 +125,14 @@ You have to perform the next tasks:
 
      The script will want to know several configuration variables (and give reasonable default suggestions)  
 
-     > `sudo ~/smarthome/scripts/software-setup`  
+     > `~/smarthome/scripts/software-setup`  
 
 If all went well, you can now start your Home automation system with:
 
 > `dcup`  
 
-If `dcup` returns: -bash: dcup: command not found 
-(or something like this) you must logout and login again on your pi  
+**Note:** The first time you start will take a lot of time. Docker will download images (large preconfigured files). The next time you use dcup the downloaded images will be on your memory card.  
+**Note:** If `dcup` returns: `-bash: dcup: command not found` (or something like this) you must logout and login again on your pi  
 
 All systems are running (enter dctop or dcps to check) but no lamps will be switched and no voice control is possible  
 You will have to tell the computer about your lamps and other things and learn the computer to understand you when you speak and learn to talk back.
