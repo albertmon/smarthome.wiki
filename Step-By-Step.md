@@ -1,6 +1,6 @@
 # Smarthome Step By Step 
 
-## Make sure you have the hardware
+## Step 1: Make sure you have the hardware
 Depending on your needs you must have
 1. A computer   
   For the computer we selected the Raspberry 4 [(see here)](https://www.raspberrypi.org/products/) with  
@@ -17,7 +17,7 @@ Depending on your needs you must have
 1. Remote controlled switches, sensors etc. 433Mhz or Zigbee. You can buy them almost everywhere.  
   **Make sure your controller device can communicate with your sensors and switches.**  
 
-## Install your Raspberry Pi
+## Step 2: Install your Raspberry Pi
 Install your Raspberry Pi (RPi) with the distribution including desktop (you can use this on your touch-screen)  
 Follow the instructions on the official RaspberryPi website: [https://www.raspberrypi.org/documentation/computers/getting-started.html](https://www.raspberrypi.org/documentation/computers/getting-started.html)  
 (Or use my [quick setup](RPi-quick-setup))
@@ -26,7 +26,7 @@ Connect all your devices (Zigbee, RFX, Microphone, Speaker etc)
 
 Reboot  
 
-## Connect to your RPi for the first time
+### Connect to your RPi for the first time
 * Find the IP of your new RPi. See [how-to-find-your-ip-address](https://www.raspberrypi.org/documentation/computers/remote-access.html#how-to-find-your-ip-address) on raspberrypi.org  
 * Install [KiTTY](https://www.fosshub.com/KiTTY.html) or [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) or other _**ssh client**_ on your PC, Mac or Workstation  
 * Optional: Install [VNC-client](https://www.realvnc.com/en/connect/download/viewer/)  
@@ -51,7 +51,7 @@ You will be prompted:
   `                                                                           `  
   `pi@raspberrypi:~ $ `  
 
-### Configuration of your RPi
+## Step 3: Configure your RPi
 First we modify some default settings.
 All these changes can be made with raspi-config.  
 
@@ -63,14 +63,17 @@ and adjust the following settings:
    CHANGE THE PASSWORD (default: raspberrypi)
    AND DO NOT FORGET IT
 1. System Options > Hostname  
-   Change the hostname (default: raspberrypi). Use only letters, digits or '-'  
+   Change the hostname (default: raspberrypi) to (e.g.) `smart-pi`. Use only letters, digits or '-'  
+> I advise you to change the hostname. You can use this name in your browser and you do not have to remember the IP-number. This IP-number can be changed by the router (when you use dhcp, the default)  
+> Example: If you chose `smart-pi` as hostname, you can use `http://smart-pi.local:8080` to connect to Domoticz, or `http://smart-pi.local:12101` to connect to Rhasspy
+
 1. Interface Options > VNC  
    Enable VNC (Optional)
 1. Localisation Options > Locale
    Set your Language (You can add your locale. I recommend to keep it the default (english))  
 1. Localisation Options > Timezone
    Set your Timezone  
-1. Finish and Reboot  
+1. Finish and **Reboot**  
 
 Connect and Login again (with your new password!)  
 
@@ -83,7 +86,7 @@ When this command returns an error execute:
 
 > `sudo apt-get install git`
 
-## Install the smarthome software
+## Step 4: Install the software
   
 You have to perform the next tasks:  
 
@@ -137,15 +140,18 @@ If all went well, you can now start your Home automation system with:
 All systems are running (enter dctop or dcps to check) but no lamps will be switched and no voice control is possible  
 You will have to tell the computer about your lamps and other things and learn the computer to understand you when you speak and learn to talk back.
 
-## Configure Domoticz  
+## Step 5: Configure the software
+
+### Configure Domoticz  
 If you do not use Domoticz you can skip this part  
 When you have followed the Step-By-Step Guide so far, Domoticz is running.  
 You can use the use your browser to read the [Domoticz Configuration](https://www.domoticz.com/wiki/Configuration) page in the Domoticz wiki  
 You can connect to Domoticz on your pi using the url:  
 > `http://<ip or hostname of your pi>:8080`  
 Where you must fill in the correct ip or hostname of your pi.  
+Note: If you configure Zigbee2MQTT in Domoticz, be sure to replace localhost by the hostname/Ip-number of your RPi 
 
-## Configure Rhasspy
+### Configure Rhasspy
 Now you can configure Rhasspy.  
 You can access your Rhasspy with the url:  
 > `http://<ip or hostname of your pi>:12101`  
