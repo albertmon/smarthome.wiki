@@ -19,3 +19,10 @@
   `directory mask = 0777`  
   `public = yes`  
 
+# Connect to your share
+
+On your PC open the file explorer and Map your network drive.  
+You must enter the name of your raspberry and the share: `\\<IP of your PI>\share`
+
+The name of your share is `share`, the name you used to define your share in /etc/samba/smb.conf ([share])  
+You will see the directory Public
