@@ -1,10 +1,10 @@
 # Samba install in 2 steps
-1. Download and install Samba  
+1. Download and install Samba (with some necessary tools)  
   Execute the next commands in your shell:  
   `sudo apt-get update`  
   `sudo apt-get upgrade`  
-  `sudo apt-get install samba`  
-2. Share your directory  
+  `sudo apt-get samba samba-common-bin samba-vfs-modules winbind bind9 bind9utils ldb-tools ntp smbldap-tools libnss-winbind libpam-winbind`  
+2. Share your directory (with everbody!!)  
   We assume that the directory you want to share is `/home/pi/Public`  
   First set the access for the directory to Read/Write/Execute for all and add the sticky bit to avoid inadvertently removing the directory:  
   (if the directory does not exist execute: `mkdir /home/pi/Public`)
