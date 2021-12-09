@@ -1,16 +1,22 @@
+# Contents
+* [Introduction](#Introduction)
+* [General intents](#General-intents)
+* [Domoticz Intents](#domoticz-Intents)
+* [Kodi Intents](#kodi-intents)
+* [Smartcitizen Intents](#Smartcitizen-Intents)
+
+# Introduction
 After having done your first steps following [the Step-By-Step Guide](Step-By-Step), you may want to alter the intents, add strings to recognize, adding intents etc.
 
 This page explains the way you can alter, add or remove intents.
 
 * When you encounter problems, look in the logfile (it is located in the handler directory in volumes/rhasspy/profiles/xx/ where xx is your profile code (en, fr or nl etc)  
 * First carefully read the Rhasspy [documentation](https://rhasspy.readthedocs.io/en/latest/training/#sentencesini) about sentences.ini  
-
-# How to modify sentences.ini
 If you followed [the Step-By-Step Guide](Step-By-Step) you have already copied a sentences.ini with default intents.  
-If you haven't,  look at the `sentences.ini` in the smarthome github ([look here](https://github.com/albertmon/smarthome/blob/main/rhasspy/sentences.ini)), edit and copy it to your Rhasspy profile dir.
+If you haven't,  look at the [`sentences.ini`](https://github.com/albertmon/smarthome/blob/main/rhasspy/sentences.ini) in the smarthome github, edit and copy it to your Rhasspy profile directory.
 All changes can be made in the Rhasspy User Interface http://\<your rhasspy pi\>:12101/sentences) (replace \<your rhasspy pi\> by the right IP-number or host)  
 
-### Passing parameters   
+## Passing parameters   
 Much of the intent handling (as implemented) depends heavily on the tags mechanism. Tags are used to send parameters to the intent handler. In some contexts the term _slot_ is used for _tag_. (Technically: a _tag_ in sentences.ini is used to put a value in a _slot_ with the name of the tag)  
 Essentially there are 2 ways to pass parameters:
 1. By using the spoken value as in:  
@@ -22,7 +28,7 @@ Essentially there are 2 ways to pass parameters:
   `I love you (:){speech:I love you too}`  
 
 For some intents there are required parameters (e.g. the index of a switch or scene in Domoticz)   
-### Special Parameters  
+## Special Parameters  
 A general optional parameter is `speech`. This enables you to let Rhasspy answer or acknowledge whatever you want.  
 You can enhance the answer by adding parameters that will be replaced by the **original** tag value in the recognized speech. You can enclose the tagname by dots ('.'). This will be replaced by the original value of the tag, that is the value as recognized, not replaced by the string after an optional colon (':').  
   Example:  
@@ -30,9 +36,9 @@ You can enhance the answer by adding parameters that will be replaced by the **o
   `put (on:On|off:Off){state} the (((library lamp):32)|(reading lamp):36){idx!int} (:){speech:I put  .state. the .idx.}`  
 After switching On the reading lamp (36), Rhasspy will say: I put on the reading lamp. All parameters (state and idx) will be replaced by the **original **value, as Rhasspy heard it, so state will not be replaced by **On**, but by **on** (small difference) and idx not by **36** but **by library lamp** (big difference)
 
-## Standard Intents
+# Standard Intents
 The intenthandler implements a small number of general purpose intents.  
-### The intents are:  
+## The intents are:  
 1. Dummy: Do nothing  
   You can use this intent to let Rhasppy answer something, or ignore specific texts  
   Example:  
@@ -65,14 +71,19 @@ The intenthandler implements a small number of general purpose intents.
   `[DuckDuckGo]`  
   `what do you know about the album ($albums){album} [ from ($artists){artist}]  (:){slots:album artist}`  
 
-**Before you can use** the next two intents you need to create a slots file `birthdays` with the correct structure. For every person the birthday must be given. You can use another name for the slots file. Take care to use the correct name in the intent!  
-  Example:  
-  jane:1-1-1980  
-  (grandma smith):20-2-1940  
-  (john cleese):27-10-1939  
-  ...  
+**Before you can use** the next intents you need to create a slots file `birthdays` with the correct structure. For every person the birthday must be given. You can use another name for the slots file. Take care to use the correct name in the intent!  
+   Example:  
+   `jane:1-1-1980`  
+   `(grandma smith):20-2-1940`  
+   `(john cleese):27-10-1939`  
+   `...`  
 If the name contains spaces, use parentheses () around the name  
-NOTE: Only two formats for dates are accepted: YYYY-MM-DD or DD-MM-YYYY. Only hyphens and digits are permitted, the year is always 4 digits, the month and day may be 1 or 2 digits long.  
+NOTE:
+  * Only two formats for dates are accepted: YYYY-MM-DD or DD-MM-YYYY.  
+  * Only hyphens and digits are permitted,  
+  * The year is always 4 digits,
+  * The month and day must be 1 or 2 digits long.  
+
 NOTE: The slotname MUST be birthdays, otherwise the BirthDays intent will not work!  
 The intents with birthdays are:  
 
@@ -92,11 +103,14 @@ The intents with birthdays are:
   `is it somebody s birthday`  
   `are there upcoming birthday s`  
 
-## Domoticz
+# Domoticz Intents
 Class IntentDomo implements intents for Domoticz. Every intent accepts parameters.  
-### The intents are:  
+## The intents are:  
 1. DomoScene: Set a Scene  
    Parameter: `idx` = scene id  
+ Example:  
+  `[DomoScene]`  
+  `I (want to|must) (go to bed|sleep) (:){idx:1} (:){speech:good night and I will meet you again tomorrow}  `
 2. DomoDimmer: Set a dimmer to a certain level  
  Parameter: `idx` = switch id  
  Parameter: `level` = percentage of light required  
@@ -137,10 +151,62 @@ Class IntentDomo implements intents for Domoticz. Every intent accepts parameter
   `[DomoSun]`  
   `when does the sun set (:){speech:the sunset is at SUNSET it will be dark at DUSK}`  
 
-## Kodi
-To be done
+# Kodi Intents
+Class IntentKodi implements intents to manage a Kodi installation. See Kodi for more information about installation and configuration.  
+We assume you have a working kodi server in your network.  
+### Preparation
+First, we need to tell Rhasspy where the Kodi server is. This is done in intentconfig.py. The only thing you have to change is the kodi url.  
+Next we will need to learn Rhasspy about artists, composers, albums, songs and genres. This is simply done by executing the intent KodiUpdateSlots.  
+In sentences.ini we add the intent e.g.:  
+`[KodiUpdateSlots]`  
+`please update the kodi information`  
 
-## Smartcitizen
+This will generate the slots files. Please be patient. Rhasspy will tell you when all the slotsfiles have been generated.  
+Now we can use the slots files to define our selections. We can play (selections of) songs or albums.  
+There are two intents for choosing music to play 
+### Intent KodiAlbums
+If you want to play albums by name:  
+`[KodiAlbums]`  
+`play album $(albums){album} [by ($artists){artist}]`  
+
+The following parameters are recognized:
+*  artist (from slotsfile artists)
+*  album (from slotsfile albums)
+*  genre (from slotsfile genres)
+
+### Intent KodiSongs
+If you want to play songs by name:  
+`[KodiSongs]`  
+`(play:) song ($songs){song} (by|of) ($artists){artist}`  
+Other examples:  
+`(play:) genre ($genres){genre}`  
+`(speel:) (piano music:piano | cello music:cello | nocturne |toccata |all:){selection} [ of ($composers){composer}] [by ($artists){artist}] (:){genre:Klassiek}`  
+The following parameters are recognized:
+*  artist (from slotsfile artists)
+*  composer (from slotsfile artists)
+*  genre (from slotsfile genres)
+*  title (from slotsfile songs)
+*  selection - no corresponding slots file. You can use this to filter special things, such as motet or piano.
+
+### Intent KodiVolume
+Used to set the volume.  
+Parameter: `volume` volume level between 0 and 100.  
+Example:  
+`[KodiVolume]`  
+`set [music] volume [to]  (0..100,10){volume}`  
+
+
+### Other Kodi Intents
+The following intents have no parameters:  
+* KodiPauseResume - pause or resume
+* KodiStop
+* KodiStart
+* KodiPrevious - play the previous song from the playlist
+* KodiNext - play the next song from the playlist
+* KodiWhatsPlaying - This intent will tell you the title from the song that is playing
+
+
+# Smartcitizen Intents
 Class IntentSmartCity implements intents for Smart citizen  
 Only one intent is implemented:  
 1. SmartCityInfo - Retrieve information from a smart citizen sensor  
