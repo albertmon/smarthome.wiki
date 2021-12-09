@@ -28,7 +28,7 @@ To start, you can follow [the Step-By-Step Guide](Step-By-Step)
 * [Kodi](https://kodi.wiki/view/Main_Page) - Link to the Kodi Wiki site. Learn how to install the Kodi Media player
 
 ### Domoticz and Rhasspy miscellaneous info pages  
-* [Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home  
+* [Tutorial Smarthome](TutorialSmarthome) - All about the extra scripting for your Smart Home  
 * [How to let domoticz speak notifications](Send-Domoticz-Notifications-to-Rhasppy) - On event, let Rhasspy speak a notification
 * [MaryTTS](MaryTTS) - How to use MaryTTS to replace Espeak  
 * [Domoticz Zigbee MQTT](HowToDomoticzZigbeeMQTT) - How to use Zigbee in Domoticz  
