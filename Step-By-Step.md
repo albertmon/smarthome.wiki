@@ -100,6 +100,9 @@ You have to perform the next tasks:
      * If so, what language do you want
      * What is your sound device?  
 
+1. Setup your hardware  
+   To install your SDR dongle look [here](SDR-install)
+
 1. Set up the necessary software
    * Install the smarthome software.  
      The smarthome software contains tools and for the installation of Domoticz and Rhasspy.  
