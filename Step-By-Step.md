@@ -12,6 +12,7 @@ Depending on your needs you must have
    Depending on your switches and sensors:
      * RFXCOM-XL (or other) Transceiver 433.92 Mhz  
      * Zigbee Dongle. We chose **CC2531**, but other hardware is now recommended for Zigbee2MQTT (see [here](https://www.zigbee2mqtt.io/information/supported_adapters.html))  
+     * RTL-SDR Dongle.  
 1. Only when using Rhasspy or other voice communication:  
      * (USB) Speaker and microphone (we use Jabra Speak 410, but other can be used)  
 1. Remote controlled switches, sensors etc. 433Mhz or Zigbee. You can buy them almost everywhere.  
@@ -96,6 +97,14 @@ You have to perform the next tasks:
    * Do you want to install Domoticz?  
      * Do you use a Zigbee transceiver?  
      * Do you use an RFX or RFLink transceiver?  
+     * Do you use an RTL-SDR Dongle?
+       For this dongle there are two ways to get the received data into Domoticz  
+         1. Directly into Domoticz.  
+            **WARNING**: _**This method is not possible when Domoticz is running in a (standard) Docker container!!**_   
+            If you want to use this method, Domoticz must be installed manually. For more info check the Domoticz website: ([https://www.domoticz.com/wiki/Main_Page](https://www.domoticz.com/wiki/Main_Page))
+         2. Using the `run_rtl_to_domoticz` script (see [github](https://github.com/albertmon/smarthome/tree/main/domo) and read the README).  
+            This script runs a python script that listens continuously for data and sends it to Domoticz (at the moment only Bresser 5 in 1 is implemented).
+            If you downloaded the repository you can find it in the directory `domo`  
    * Do you want to install Rhasspy?  
      * If so, what language do you want
      * What is your sound device?  
