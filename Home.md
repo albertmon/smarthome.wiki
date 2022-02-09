@@ -24,7 +24,7 @@ To start, you can follow [the Step-By-Step Guide](Step-By-Step)
 * [Raspberry Pi](InstallRaspberryPi) - Learn how to prepare a Raspberry Pi for Home Automation
 * [Docker](InstallDocker) - Learn about Docker and how to install it 
 * [Domoticz](https://www.domoticz.com/wiki/Main_Page) - Link to Domoticz website. Learn how to install Domoticz, to operate your lights and other stuff in your home
-* [Rhasspy](https://rhasspy.readthedocs.io/en/latest/) - Link to Rhasspy documentation sit. Learn how to install Rhasspy, the Voice Assistant that is under **your** control
+* [Rhasspy](https://rhasspy.readthedocs.io/en/latest/) - Link to Rhasspy documentation pages. Learn how to install Rhasspy, the Voice Assistant that is under **your** control
 * [Kodi](https://kodi.wiki/view/Main_Page) - Link to the Kodi Wiki site. Learn how to install the Kodi Media player
 
 ### Domoticz and Rhasspy miscellaneous info pages  
