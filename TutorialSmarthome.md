@@ -154,57 +154,65 @@ Class IntentDomo implements intents for Domoticz. Every intent accepts parameter
 # Kodi Intents
 Class IntentKodi implements intents to manage a Kodi installation. See Kodi for more information about installation and configuration.  
 We assume you have a working kodi server in your network.  
-### Preparation
-First, we need to tell Rhasspy where the Kodi server is. This is done in intentconfig.py. The only thing you have to change is the kodi url.  
-Next we will need to learn Rhasspy about artists, composers, albums, songs and genres. This is simply done by executing the intent KodiUpdateSlots.  
-In sentences.ini we add the intent e.g.:  
-`[KodiUpdateSlots]`  
-`please update the kodi information`  
+## Preparation
+* First, we need to tell Rhasspy where the Kodi server is.  
+ This is done in intentconfig.py.  
+ The only thing you have to change is the kodi url.  
+* Next we will need to learn Rhasspy about artists, composers, albums, songs and genres. 
+ This is simply done by executing the intent `KodiUpdateSlots`. (see intent KodiUpdateSlots)
+## The intents are:  
+1. KodiAlbums: play album by name, optionally by artist  
+ Parameter: `album`  album name (from slotsfile `albums`)  
+ Parameter: `artist` name of artist, optional (from slotsfile `artists`)  
+ Parameter: `genre` (from slotsfile `genres`)  
+ Examples:  
+  `[KodiAlbums]`  
+  `play album $(albums){album} [by ($artists){artist}]`  
 
-This will generate the slots files. Please be patient. Rhasspy will tell you when all the slotsfiles have been generated.  
-Now we can use the slots files to define our selections. We can play (selections of) songs or albums.  
-There are two intents for choosing music to play 
-### Intent KodiAlbums
-If you want to play albums by name:  
-`[KodiAlbums]`  
-`play album $(albums){album} [by ($artists){artist}]`  
+1. KodiSongs: play songs by name, artist, composer, genre or slection  
+ Parameter: `artist `(from slotsfile `artists`)  
+ Parameter: `composer `(from slotsfile `composers`)  
+ Parameter: `genre `(from slotsfile `genres`)  
+ Parameter: `title `(from slotsfile `songs`)  
+ Parameter: `selection `- no corresponding slots file. You can use this to filter special things, such as motet or piano.  
+ Examples:  
+  `[KodiSongs]`  
+  `(play:) song ($songs){song} (by|of) ($artists){artist}`  
+  `(play:) genre ($genres){genre}`  
+  `(play:) (piano music:piano | cello music:cello | nocturne |toccata |all:){selection} [ of ($composers){composer}] [by ($artists){artist}] (:)`  
 
-The following parameters are recognized:
-*  artist (from slotsfile artists)
-*  album (from slotsfile albums)
-*  genre (from slotsfile genres)
+1. KodiStream: start listening to an audiostream (internet radio)  
+ Parameter: `url` URL of the stream. I tested with mp3 streams.  
+ `[KodiStream]`  
+ `I want to listen to ($streams){url} `  
+ You need a slots file `streams` with lines like:  
+ `(B B C one):(http://open.live.bbc.co.uk/mediaselector/5/select/version/2.0/mediaset/http-icy-mp3-a/vpid/bbc_radio_one/format/pls.pls)`  
+ To find radiostations you can use (e.g.) [https://streamurl.link/](https://streamurl.link/)  
+1. KodiVolume: set the volume.  
+ Parameter: `volume` volume level between 0 and 100.  
+ Example:  
+ `[KodiVolume]`  
+ `set [music] volume [to]  (0..100,10){volume}`  
 
-### Intent KodiSongs
-If you want to play songs by name:  
-`[KodiSongs]`  
-`(play:) song ($songs){song} (by|of) ($artists){artist}`  
-Other examples:  
-`(play:) genre ($genres){genre}`  
-`(speel:) (piano music:piano | cello music:cello | nocturne |toccata |all:){selection} [ of ($composers){composer}] [by ($artists){artist}] (:){genre:Klassiek}`  
-The following parameters are recognized:
-*  artist (from slotsfile artists)
-*  composer (from slotsfile artists)
-*  genre (from slotsfile genres)
-*  title (from slotsfile songs)
-*  selection - no corresponding slots file. You can use this to filter special things, such as motet or piano.
+1. KodiPauseResume: pause or resume
+1. KodiStop
+1. KodiStart
+1. KodiPrevious - play the previous song from the playlist
+1. KodiNext - play the next song from the playlist
+1. KodiWhatsPlaying - This intent will tell you the title from the song that is playing
 
-### Intent KodiVolume
-Used to set the volume.  
-Parameter: `volume` volume level between 0 and 100.  
-Example:  
-`[KodiVolume]`  
-`set [music] volume [to]  (0..100,10){volume}`  
+1. KodiUpdateSlots: update the kodi information  
+ This intent must be called whenever the music library is updated. It will refresh the following slots files: `albums`, `artists`, `composers`, `genres`   
+ This will generate the slots files. Please be patient. Rhasspy will tell you when all the slotsfiles have been generated.  
+ You can play (selections of) songs or albums.  
 
-
-### Other Kodi Intents
-The following intents have no parameters:  
-* KodiPauseResume - pause or resume
-* KodiStop
-* KodiStart
-* KodiPrevious - play the previous song from the playlist
-* KodiNext - play the next song from the playlist
-* KodiWhatsPlaying - This intent will tell you the title from the song that is playing
-
+## Suggestion when using kodi
+When using kodi, the music can interfere with Rhasspy when you want to give a command.  
+To avoid kodi making noise when trying to talk to Rhasspy you can make kodi shut up after calling the wake word.  
+This is done by making a Node-Red flow that listens for MQTT messages with topic `"hermes/dialogueManager/sessionStarted"`  
+When receiving this message you can send a `SetMute(true)` api call to kodi, wait a couple of seconds and send a `SetMute(false)` api call to kodi  
+You can find a Node-Red flow [**here**](https://github.com/albertmon/smarthome/blob/main/rhasspy/Node-read-flow-mute-kodi.json)  
+**Do not forget to change the MQTT and Kodi parameters!**  
 
 # Smartcitizen Intents
 Class IntentSmartCity implements intents for Smart citizen  
