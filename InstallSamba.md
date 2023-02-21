@@ -6,8 +6,8 @@
   `sudo apt-get install samba samba-common-bin samba-vfs-modules winbind bind9 bind9utils ldb-tools ntp smbldap-tools libnss-winbind libpam-winbind`  
 2. Share your directory (with everbody!!)  
   We assume that the directory you want to share is `/home/pi/Public`  
-  First set the access for the directory to Read/Write/Execute for all and add the sticky bit to avoid inadvertently removing the directory:  
   (if the directory does not exist first execute: `mkdir /home/pi/Public`)  
+  First set the access for the directory to Read/Write/Execute for all and add the sticky bit to avoid inadvertently removing the directory:  
   `chmod 1777 /home/pi/Public`  
   To share the directory, add the next lines at the end of the file /etc/samba/smb.conf:  
   `[share]`  
