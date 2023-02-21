@@ -7,7 +7,7 @@
 2. Share your directory (with everbody!!)  
   We assume that the directory you want to share is `/home/pi/Public`  
   (if the directory does not exist first execute: `mkdir /home/pi/Public`)  
-  First set the access for the directory to Read/Write/Execute for all and add the sticky bit to avoid inadvertently removing the directory:  
+  To avoid inadvertently removing the directory add the sticky bit, and to grant access for the directory to Read/Write/Execute for all execute:  
   `chmod 1777 /home/pi/Public`  
   To share the directory, add the next lines at the end of the file /etc/samba/smb.conf:  
   `[share]`  
